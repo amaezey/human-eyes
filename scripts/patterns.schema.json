@@ -1,0 +1,1072 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "human-eyes/patterns",
+  "title": "The catalogue file, patterns.json",
+  "description": "The catalogue file, patterns.json. It holds the catalogue's authored values only: the values the build works out (evidence_by, models, rewrite_models, and the file and line of each code reference) are left out. Categories hold patterns, patterns hold tests, and tests hold detectors. Each item sits in its parent's list, never points back up, and takes its order from its place in that list. field_rules holds which word_swaps lists are finished; each field's own length and character limits are in this schema. skips holds each kind of text a detector can set aside, with what it is. severities and editor_categories hold each severity and each editor category a test can have, with what it means.",
+  "type": "object",
+  "required": [
+    "field_rules",
+    "skips",
+    "severities",
+    "editor_categories",
+    "categories"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "field_rules": {
+      "type": "object",
+      "required": [
+        "word_swaps"
+      ],
+      "additionalProperties": false,
+      "description": "authored. The rules on editor fields that are not limits on one value: which tests' word_swaps lists are finished.",
+      "properties": {
+        "word_swaps": {
+          "type": "object",
+          "required": [
+            "coverage_complete"
+          ],
+          "additionalProperties": false,
+          "description": "authored. The rules on the word_swaps field.",
+          "properties": {
+            "coverage_complete": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+              },
+              "description": "authored. The check ids whose word_swaps list is finished: the build requires a key for every entry their detector watches, in this order."
+            }
+          }
+        }
+      }
+    },
+    "skips": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/Skip"
+      },
+      "description": "authored. Every kind of text a detector can set aside before it looks, in the order they are shown. A detector's skips names entries of this list.",
+      "uniqueItems": true
+    },
+    "severities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/Severity"
+      },
+      "description": "authored. Every severity a test can have, each with what it means.",
+      "uniqueItems": true
+    },
+    "editor_categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/EditorCategory"
+      },
+      "description": "authored. Every editor category a test can have, each with what it means.",
+      "uniqueItems": true
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/Category"
+      },
+      "description": "authored. Every category in the catalogue, in the order they are shown. There is at least one.",
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "Category": {
+      "type": "object",
+      "description": "A subject area that groups related patterns, such as Facts and sources.",
+      "required": [
+        "id",
+        "name",
+        "description",
+        "patterns"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z]$",
+          "description": "authored. A single capital letter, such as A. No two categories share a letter."
+        },
+        "name": {
+          "type": "string",
+          "description": "authored. The category's name, such as Facts and sources.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "authored. A one-line summary of the category. It may be empty.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "patterns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Pattern"
+          },
+          "description": "authored. The patterns in the category, in the order they are shown. There is at least one.",
+          "uniqueItems": true
+        }
+      }
+    },
+    "Pattern": {
+      "type": "object",
+      "description": "A writing problem, such as inflated significance. One or more tests decide whether a text has it.",
+      "required": [
+        "id",
+        "name",
+        "description",
+        "tests"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][0-9]+$",
+          "description": "authored. The pattern's code: its category's letter followed by digits, such as A1 for a pattern in category A. No two patterns in the catalogue share a code."
+        },
+        "name": {
+          "type": "string",
+          "description": "authored. The pattern's name, such as Inflated significance.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "authored. The pattern's description, written only when it has more than one test. It must be empty when the pattern has one test. That pattern shows its test's description, so each pattern shows a single description.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "tests": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Test"
+          },
+          "description": "authored. The tests in the pattern, in the order they are shown. There is at least one.",
+          "uniqueItems": true
+        }
+      }
+    },
+    "Test": {
+      "type": "object",
+      "description": "One complete decision on whether to flag a problem. Its conditions field says in words when it fires, and every threshold it names is read from the code's threshold table.",
+      "required": [
+        "id",
+        "name",
+        "detectors",
+        "severity",
+        "editor_category",
+        "advice",
+        "what_to_do",
+        "mechanism",
+        "word_swaps",
+        "description",
+        "what_it_looks_like",
+        "specimen",
+        "examples",
+        "how_to_fix",
+        "when_to_keep",
+        "sources",
+        "origin",
+        "conditions",
+        "definitions",
+        "trigger_phrases"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+(/[a-z0-9_]+)?$",
+          "description": "authored. The test's id, such as no-significance-inflation. It matches the id of the check or judgement record it comes from. A judgement record is a question put to an AI agent. When one check splits into several tests, each id adds a slash and the branch's threshold name, as in no-staccato-sequences/rate."
+        },
+        "name": {
+          "type": "string",
+          "description": "authored. The test's name. No two tests in one pattern share a name.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "detectors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Detector"
+          },
+          "description": "authored. The detectors in the test, in the order they run. There is at least one.",
+          "uniqueItems": true
+        },
+        "severity": {
+          "type": "string",
+          "description": "authored. What a fired test means for the writer, a name from severities.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "editor_category": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "authored. The editor category, a name from editor_categories. It is empty when no category is recorded.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "advice": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/AdviceLine"
+                  },
+                  {
+                    "properties": {
+                      "case": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/AdviceLine"
+                  },
+                  {
+                    "properties": {
+                      "case": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "authored. The popup's first line, one record for each case of the test, or one record with an empty case when the test has one line. It names the flagged words with a placeholder, the word text in curly braces. It is empty when the test names no words."
+        },
+        "what_to_do": {
+          "type": "string",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]",
+          "maxLength": 100,
+          "not": {
+            "type": "string",
+            "pattern": "[—\\t\\n]"
+          },
+          "description": "authored. The instruction shown in a finding popup with no button, and the action line in the audit."
+        },
+        "mechanism": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "authored. One sentence on the evidence card in the rail saying how the measure is worked out. Only tests shown as a meter have one.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "word_swaps": {
+          "type": [
+            "object",
+            "string",
+            "null"
+          ],
+          "pattern": "^@same\\[[a-z0-9_-]+(?:/[a-z0-9_]+)?\\]$",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "frame",
+                "replacement"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "frame": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 80,
+                  "description": "authored. A reviewed phrase that contains the watched phrase and qualifies the edit, such as 'plays a crucial role in', at most 80 characters; null when the replacement needs no surrounding phrase.",
+                  "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+                },
+                "replacement": {
+                  "type": "string",
+                  "maxLength": 48,
+                  "description": "authored. What replaces that phrase, such as 'plays a big part in'. It is at most 48 characters.",
+                  "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]",
+                  "not": {
+                    "type": "string",
+                    "pattern": "[—\\t\\n“”‘’]"
+                  }
+                }
+              }
+            },
+            "uniqueItems": true
+          },
+          "description": "authored. Approved replacements, listed under each watched word or phrase in the order they are offered. Each is a record: the replacement, and frame, the reviewed phrase around the watched text that the edit needs, or null when it needs none. An empty list means the editor offers ordinary Remove. A word may store more than three reviewed phrases. @same[<test id>] names the test of this check that stores the list.",
+          "propertyNames": {
+            "type": "string",
+            "maxLength": 60,
+            "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]",
+            "description": "authored. A watched phrase, at most 60 characters.",
+            "not": {
+              "pattern": "^(0|[1-9][0-9]*)$"
+            }
+          },
+          "minProperties": 1
+        },
+        "description": {
+          "type": "string",
+          "description": "authored. One line saying what the problem is, shown in the Browse list and as the popup's Why line.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]",
+          "maxLength": 100,
+          "not": {
+            "type": "string",
+            "pattern": "[—\\t\\n]"
+          }
+        },
+        "what_it_looks_like": {
+          "type": "string",
+          "description": "authored. A paragraph for the pattern page on how the problem shows up in writing.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "specimen": {
+          "$ref": "#/$defs/Specimen",
+          "description": "authored. A passage the test fires on. The build runs the test on it to prove it fires."
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Example"
+          },
+          "description": "authored. Pairs of text before and after a fix.",
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "how_to_fix": {
+          "type": "string",
+          "description": "authored. A paragraph of advice on fixing the problem.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "when_to_keep": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "authored. When the writing can stay as it is, such as when the text says a named critic makes the claim. It may be empty.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]",
+          "maxLength": 360,
+          "not": {
+            "type": "string",
+            "pattern": "[—\\t\\n]"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceSource"
+          },
+          "description": "authored. The source cards and notes that support the test.",
+          "uniqueItems": true
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin",
+          "description": "authored. The check and the source catalogue entries the test came from."
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/DetectionCondition"
+          },
+          "description": "authored. What fires this test, in words. The lines.",
+          "uniqueItems": true
+        },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+          },
+          "description": "authored. One line per term the lines use.",
+          "uniqueItems": true
+        },
+        "trigger_phrases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+          },
+          "description": "authored. Short shapes of the phrases the test matches.",
+          "uniqueItems": true
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "authored. The question put to an AI agent.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "verdicts": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "items"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "list"
+                },
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z_]+$"
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "values"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "state"
+                },
+                "values": {
+                  "type": "array",
+                  "minItems": 2,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "values"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "trichotomy"
+                },
+                "values": {
+                  "type": "array",
+                  "minItems": 3,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+                  },
+                  "maxItems": 3
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "fields"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "const": "composite"
+                },
+                "fields": {
+                  "type": "object",
+                  "required": [
+                    "genre_detected",
+                    "watchlist_findings"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "genre_detected": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "values"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "type": {
+                          "const": "state"
+                        },
+                        "values": {
+                          "type": "array",
+                          "minItems": 2,
+                          "uniqueItems": true,
+                          "items": {
+                            "type": "string",
+                            "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+                          }
+                        }
+                      }
+                    },
+                    "watchlist_findings": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "items"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "type": {
+                          "const": "list"
+                        },
+                        "items": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 2,
+                          "uniqueItems": true,
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[a-z_]+$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "description": "authored. The type of answer, a state, a three-way choice, a list or a combination, with its allowed values or parts."
+        },
+        "flagged_when": {
+          "oneOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+              }
+            },
+            {
+              "enum": [
+                "non_empty",
+                "non_empty_findings"
+              ]
+            }
+          ],
+          "description": "authored. The answers that flag the text."
+        }
+      }
+    },
+    "Detector": {
+      "type": "object",
+      "description": "The part of a test that finds evidence, reading the text one unit at a time after setting some kinds of text aside. It looks for its signals, drops matches its exceptions rule out, and hands back what it measured.",
+      "required": [
+        "id",
+        "name",
+        "scope",
+        "skips",
+        "looks_for",
+        "description",
+        "exceptions",
+        "parameters",
+        "measure",
+        "data"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "authored. The name of the code function or constant behind the detector, such as SIGNIFICANCE_INFLATION. When one function serves several detectors, a branch key is added to tell them apart.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "name": {
+          "type": "string",
+          "description": "authored. The detector's name for readers, such as Inflated significance words. No two detectors in one test share a name.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "scope": {
+          "enum": [
+            "whole text",
+            "paragraph",
+            "prose paragraph",
+            "sentence",
+            "line",
+            "heading",
+            "list block",
+            "first sentence",
+            "last sentence of the text",
+            "last sentence of each paragraph",
+            "sliding window",
+            "source comparison"
+          ],
+          "description": "authored. The unit of text the detector reads at a time, one of whole text, paragraph, prose paragraph, sentence, line, heading, list block, first sentence, last sentence of the text, last sentence of each paragraph, sliding window, or source comparison."
+        },
+        "skips": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+          },
+          "description": "authored. Kinds of text set aside before the detector looks, such as front matter or code blocks. Each is the name of an entry in the file's skips list, which says what it is.",
+          "uniqueItems": true
+        },
+        "looks_for": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CodeRef"
+          },
+          "description": "authored. What the detector looks for: the name of each word list, pattern, function, table or question for an AI agent that it reads besides its own code or its test's question. Most detectors have exactly one; it is empty when the detector reads nothing else.",
+          "uniqueItems": true
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "authored. A note about the detector for readers. It may be empty.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Exception"
+          },
+          "description": "authored. Matches the detector finds and then discounts.",
+          "uniqueItems": true
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Parameter"
+          },
+          "description": "authored. Numbers the detector uses to decide what counts as a match, such as a run length. Each named threshold in CHECK_THRESHOLDS is used in exactly one place, as a precondition, a detector parameter, a condition or a cap.",
+          "uniqueItems": true
+        },
+        "measure": {
+          "$ref": "#/$defs/Measure",
+          "description": "authored. What the detector hands back to the run."
+        },
+        "data": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "authored. An outside data table the detector needs, such as the file of word concreteness ratings. It is empty when the detector needs none.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        }
+      }
+    },
+    "CodeRef": {
+      "type": "object",
+      "required": [
+        "kind",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "character",
+            "word list",
+            "regex",
+            "structure",
+            "statistic",
+            "external table",
+            "question",
+            "function"
+          ],
+          "description": "authored. What the name points to, one of a character, a word list, a regular expression, a structure, a statistic, an outside table, a question for an AI agent, or a function."
+        },
+        "name": {
+          "type": "string",
+          "description": "authored. The name itself, a constant or function in the grading script or the id of a judgement record. A judgement record is a question put to an AI agent.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        }
+      },
+      "description": "A name that points into the code, such as a word list or a function. The build fails if it cannot find where the name is defined."
+    },
+    "Exception": {
+      "type": "object",
+      "required": [
+        "rule",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "type": "string",
+          "description": "authored. One line saying what is matched and then discounted.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "authored. The name of the constant that holds the exception. It is empty when the exception is written directly into the code.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        }
+      },
+      "description": "A kind of match a detector finds and then discounts, such as a literal word that overlaps a pattern match already counted."
+    },
+    "Parameter": {
+      "type": "object",
+      "description": "A number a detector uses to decide what counts as a match, such as the window length for measuring vocabulary variety.",
+      "required": [
+        "key",
+        "meaning"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "authored. The name in CHECK_THRESHOLDS that holds the number; the number is read from there, so it is not stored here.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "meaning": {
+          "type": "string",
+          "description": "authored. One line saying what the number controls.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        }
+      }
+    },
+    "Measure": {
+      "type": "object",
+      "description": "What a detector measures.",
+      "required": [
+        "kind",
+        "of"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "hit",
+            "count",
+            "rate",
+            "run",
+            "length",
+            "score",
+            "points",
+            "answer"
+          ],
+          "description": "authored. What is measured, from a fixed list. hit: a passage. count: a total. rate: a total per 1,000 words. run: the longest run. length: a size per unit. score: a rating per unit. points: points for stacking. answer: the AI agent's answer."
+        },
+        "of": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "authored. One unit of the result, in words, or empty where the kind says it all.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        }
+      }
+    },
+    "Specimen": {
+      "type": "object",
+      "required": [
+        "example",
+        "problem",
+        "continues"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "example": {
+          "type": "string",
+          "description": "authored. The passage itself.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "problem": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+          },
+          "description": "authored. The words in the passage that show the problem, such as 'sets the stage for'.",
+          "uniqueItems": true
+        },
+        "continues": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "authored. A short note on how the passage carries on, such as 'continues for five sentences of long words'. It is empty when there is no note.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        }
+      },
+      "description": "A passage the test fires on, shown on the pattern page. The build checks that the test fires on it."
+    },
+    "Example": {
+      "type": "object",
+      "required": [
+        "before",
+        "after",
+        "note",
+        "problem",
+        "fix"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "before": {
+          "type": "string",
+          "description": "authored. The text with the problem.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "after": {
+          "type": "string",
+          "description": "authored. The same text after the fix.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "authored. A comment on the fix, such as why one claim was cut and another kept. It may be empty.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "problem": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+          },
+          "description": "authored. The words in the before text that show the problem.",
+          "uniqueItems": true
+        },
+        "fix": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+          },
+          "description": "authored. The words in the after text that show the fix. It may be empty, for example when the fix only cuts words.",
+          "uniqueItems": true
+        }
+      },
+      "description": "A pair of texts showing a problem and one way to fix it."
+    },
+    "EvidenceSource": {
+      "type": "object",
+      "description": "A piece of research or a note that supports a test, with what it adds.",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "slug"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "slug": {
+              "type": "string",
+              "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]",
+              "description": "authored. The short name of the source card, such as juzek-ward-delve. It is empty for a note with no card."
+            },
+            "contribution": {
+              "type": "string",
+              "description": "authored. The source's finding that supports the test, in a sentence or two.",
+              "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "slug",
+            "contribution"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "slug": {
+              "type": "null",
+              "description": "authored. The short name of the source card, such as juzek-ward-delve. It is empty for a note with no card."
+            },
+            "contribution": {
+              "type": "string",
+              "description": "authored. The source's finding that supports the test, in a sentence or two.",
+              "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+            }
+          }
+        }
+      ]
+    },
+    "Origin": {
+      "type": "object",
+      "description": "The source catalogue entries a test came from.",
+      "required": [
+        "source_patterns"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_patterns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][0-9]+$"
+          },
+          "description": "authored. The codes of the source catalogue entries the test came from, such as A1. The migration map holds their names.",
+          "uniqueItems": true
+        }
+      }
+    },
+    "DetectionCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One line of a test's conditions, or a group of alternatives.",
+      "properties": {
+        "line": {
+          "type": "string",
+          "description": "authored. What fires the test, in words. {name} stands for a number in the code, and @ marks a link to a list or another test.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "unless": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+          },
+          "description": "authored. What this line sets aside.",
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "any": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DetectionCondition"
+          },
+          "description": "authored. Alternatives, any one of which meets this line.",
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "line"
+      ]
+    },
+    "Skip": {
+      "type": "object",
+      "required": [
+        "name",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "authored. The kind of text, such as front matter. No two entries share a name.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "description": {
+          "type": "string",
+          "description": "authored. What counts as that kind of text, as the code reads it, in one line. Text between backticks is a literal mark.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        }
+      }
+    },
+    "Severity": {
+      "type": "object",
+      "required": [
+        "name",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "authored. The severity's name, as a test's severity stores it.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "description": {
+          "type": "string",
+          "description": "authored. What the severity means.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        }
+      }
+    },
+    "EditorCategory": {
+      "type": "object",
+      "required": [
+        "name",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "authored. The editor category's name, as a test's editor_category stores it.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        },
+        "description": {
+          "type": "string",
+          "description": "authored. What the editor category means.",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]"
+        }
+      }
+    },
+    "AdviceLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case",
+        "line"
+      ],
+      "properties": {
+        "case": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          ],
+          "description": "authored. Which case of the test the line is for, as the detector names it. It is empty when the test has one line."
+        },
+        "line": {
+          "type": "string",
+          "pattern": "[^\\t\\n\\x0b\\x0c\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]",
+          "maxLength": 100,
+          "not": {
+            "type": "string",
+            "pattern": "[—\\t\\n]"
+          },
+          "description": "authored. The sentence the popup shows, naming the flagged words with a placeholder, the word text in curly braces."
+        }
+      },
+      "description": "One line of advice: the case it is for and the sentence."
+    }
+  }
+}

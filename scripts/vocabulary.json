@@ -10,23 +10,10 @@
     "strong_warning": "!",
     "context_warning": "?"
   },
-  "action_labels": {
-    "fix": "Fix",
-    "preserve_with_disclosure_or_user_decision": "Disclose or ask before preserving"
-  },
   "status_labels": {
     "clear": "Clear",
     "flagged": "Flagged",
     "none": "None"
-  },
-  "signal_stacking_status": {
-    "triggered": "triggered",
-    "clear": "clear"
-  },
-  "depth_consequence": {
-    "hard_fail": "Fix at Balanced and All.",
-    "strong_warning": "Fix at Balanced and All unless the user explicitly accepts the risk after disclosure.",
-    "context_warning": "Review at Balanced; All requires removal unless the user explicitly accepts the risk."
   },
   "depth_summary": {
     "balanced_strong_or_hard": "Hard failures or strong warnings remain; fix or ask user before Balanced depth output.",
@@ -35,38 +22,226 @@
     "all_clean": "All checks pass.",
     "all_failures": "One or more checks fail; All depth requires a clean pass unless user explicitly accepts risk."
   },
-  "section_headings": {
-    "layer_separator": "---"
-  },
+  "section_headings": {},
   "inline_labels": {
-    "severity_prefix": "Severity:",
-    "next_step_prompt": "Want me to re-run with --depth all to inspect lower-tier signals?"
+    "severity_prefix": "Severity:"
+  },
+  "span_test_diagnostics": {
+    "no-nonliteral-land-surface": {
+      "clear": "No nonliteral land/surface constructions found",
+      "found": "Found {count} nonliteral land/surface construction(s): {first_five}"
+    },
+    "no-performed-candour": {
+      "clear": "No performed-candour frames",
+      "found": "Found {count} performed-candour frame(s): {matches}"
+    },
+    "no-collaborative-artifacts": {
+      "clear": "No collaborative artifacts",
+      "found": "Found: {matches}"
+    },
+    "no-filler-phrases": {
+      "clear": "No filler phrases",
+      "found": "Found {count}: {matches}"
+    },
+    "no-placeholder-residue": {
+      "clear": "No placeholder residue",
+      "found": "Found {count} placeholder(s): {first_five}"
+    },
+    "no-mixed-script-words": {
+      "clear": "No mixed-script words",
+      "found": "Found {count} word(s) mixing Latin with confusable Cyrillic or Greek letters: {first_five}"
+    },
+    "no-dramatic-transitions": {
+      "clear": "No dramatic transitions",
+      "found": "Found {count}: {matches}"
+    },
+    "no-vague-attributions": {
+      "clear": "No vague attributions",
+      "found": "Found {count} vague attribution(s): {first_three}"
+    },
+    "no-corporate-ai-speak": {
+      "clear": "No corporate AI speak",
+      "found": "Found {count}: {matches}"
+    },
+    "no-false-concession-hedges": {
+      "clear": "No false concession hedges",
+      "found": "Found {count} false concession pattern(s): {first_three}"
+    },
+    "no-orphaned-demonstratives": {
+      "below_minimum": "Vague demonstrative subjects: {count}",
+      "found": "Found {count} vague demonstrative subject(s): {first_six}"
+    },
+    "no-bland-critical-template": {
+      "below_minimum": "Bland critical template phrases: {count}",
+      "found": "Found {count} bland critical template phrase(s): {first_six}"
+    },
+    "no-rubric-echoing": {
+      "below_minimum": "Rubric echo phrases: {count}",
+      "found": "Found {count} rubric echo phrase(s): {first_five}"
+    },
+    "no-notability-claims": {
+      "clear": "No notability claims",
+      "found": "Found {count} notability claim(s): {first_three}"
+    },
+    "no-knowledge-cutoff-disclaimers": {
+      "clear": "No knowledge-cutoff disclaimers",
+      "found": "Found {count} knowledge-cutoff disclaimer(s): {first_three}"
+    },
+    "no-title-case-headings": {
+      "clear": "No title case headings",
+      "found": "Found {count} title case heading(s): {matches}"
+    },
+    "no-parenthetical-headings": {
+      "clear": "No parenthetical headings",
+      "found": "Found {count} parenthetical heading(s): {matches}"
+    },
+    "no-symmetric-list-items": {
+      "clear": "No symmetric list items",
+      "found": "Found {count} list item(s) of uniform length sharing an edge word: {matches}"
+    },
+    "no-promotional-language": {
+      "clear": "No promotional language",
+      "found": "Found: {matches}",
+      "source_locations": true
+    },
+    "no-significance-inflation": {
+      "clear": "No significance inflation",
+      "found": "Found: {matches}",
+      "source_locations": true
+    },
+    "no-generic-conclusions": {
+      "clear": "No generic conclusions",
+      "found": "Found {count}: {matches}",
+      "source_locations": true
+    },
+    "no-soft-scaffolding": {
+      "below_minimum": "Soft scaffold phrases: {count}",
+      "found": "Found {count} soft scaffold phrase(s): {first_six}"
+    },
+    "no-unicode-flair": {
+      "below_minimum": "Decorative symbols/shortcodes: {count}",
+      "found": "Found {count} decorative symbol(s)/shortcode(s): {first_eight}",
+      "source_locations": true
+    },
+    "no-formulaic-openers": {
+      "clear": "No formulaic openers",
+      "found": "Found {count} formulaic opener(s): {matches}",
+      "quote_characters": 60
+    },
+    "no-signposted-conclusions": {
+      "clear": "No signposted conclusions",
+      "found": "Found {count}: {matches}",
+      "quote_characters": 60
+    },
+    "no-mixed-spelling-conventions": {
+      "clear": "No mixed spelling conventions",
+      "found": "Found both conventions: British {british_spans} and American {american_spans}",
+      "source_locations": true
+    },
+    "no-excessive-hedging": {
+      "below_minimum": "Hedging constructions: {count}",
+      "found": "Found {count} hedging constructions: {first_five}"
+    },
+    "no-inline-header-lists": {
+      "below_minimum": "Bold-label segments: {count}",
+      "found": "Found {count} bold-label segment(s)"
+    },
+    "no-em-dashes": {
+      "clear": "No em dashes found",
+      "found": "Found {count} em dash(es)"
+    },
+    "no-curly-quotes": {
+      "clear": "No curly quotes",
+      "found": "Found {count} curly quote(s)"
+    },
+    "no-manufactured-insight": {
+      "clear": "No manufactured insight phrases",
+      "found": "Found {count}: {matches}"
+    },
+    "no-rhetorical-questions": {
+      "clear": "Fragment-question answer beats: 0",
+      "found": "Found {count} fragment-question answer beat(s): {first_three}"
+    },
+    "no-modal-stacks": {
+      "clear": "No modal qualifier stacks",
+      "found": "Found {count} sentence(s) stacking 3+ modal/frequency qualifiers"
+    },
+    "no-false-ranges": {
+      "clear": "No stacked from-to ranges",
+      "found": "Found {count} sentence(s) stacking {minimum_pairs_per_sentence} or more from-to pairs: {matches}"
+    }
+  },
+  "rate_test_labels": {
+    "no-nominalisation-rate": "nominalisation(s)",
+    "no-that-relative-rate": "subject relative(s)",
+    "no-participial-clause-rate": "participial clause(s)",
+    "no-passive-voice-rate": "passive verb(s)",
+    "no-it-pronoun-rate": "`it` pronoun(s)",
+    "no-latinate-verb-rate": "Latinate verb(s)"
+  },
+  "measure_test_diagnostics": {
+    "word-length-average": {
+      "skipped": "Mean word length: below minimum length ({words}/{minimum_words} words)",
+      "metric": "mean word length {measurement:.2f} characters across {count} words (target below {maximum_mean_characters:g})",
+      "clear": "Mean word length {measurement:.2f} characters across {count} words (target: <{maximum_mean_characters:g})"
+    },
+    "concreteness-average": {
+      "skipped": "Mean concreteness: below minimum length ({words}/{minimum_words} words)",
+      "metric": "mean concreteness {measurement:.2f} of 5 across {count} content words (target above {maximum_mean_concreteness:g})",
+      "clear": "Mean concreteness {measurement:.2f} of 5 across {count} content words (target: >{maximum_mean_concreteness:g})"
+    },
+    "sentence-length-variance": {
+      "skipped": "Skipped: short text ({words} words, {count} sentences)",
+      "metric": "sentence length variation {measurement:.1f} across {count} sentences (target above {minimum_stdev:g})",
+      "clear": "Sentence length stdev: {measurement:.1f} (target: >{minimum_stdev:g})"
+    },
+    "paragraph-length-uniformity": {
+      "skipped": "Skipped: {count} substantial paragraphs, need {minimum_paragraphs}+",
+      "metric": "paragraph length variation {measurement:.2f} across {count} paragraphs (target: >={maximum_cv:g})",
+      "clear": "Paragraph length CV: {measurement:.2f} across {count} paragraphs",
+      "flagged": "Paragraph length CV: {measurement:.2f} across {count} paragraphs (target: >={maximum_cv:g})"
+    },
+    "vocabulary-diversity": {
+      "skipped": "Skipped: short text ({words} words, need {minimum_words}+)",
+      "metric": "windowed type-token ratio {measurement:.3f} ({window}-word windows, flag at {minimum_mattr:.2f}){tier}",
+      "clear": "Windowed type-token ratio: {measurement:.3f} ({count} window{plural} of {window} words, flag at {minimum_mattr:.2f}){tier}",
+      "upper_tier": " — above the observed human range"
+    }
+  },
+  "not_checked_reasons": {
+    "minimum_words": "{observed} of {needed} words",
+    "minimum_candidates": "{observed} of {needed} occurrences",
+    "minimum_sentences": "{observed} of {needed} sentences",
+    "minimum_paragraphs": "{observed} of {needed} substantial paragraphs",
+    "minimum_word_tokens": "{observed} of {needed} analysable word",
+    "minimum_rated_words": "{observed} of {needed} rated content word"
   },
   "templates": {
+    "not_checked_heading": "**Not checked**",
+    "not_checked_row": "- {name} ({detail})",
     "counts_line": "Auto-detected: {auto_flagged} of {auto_total} flagged · Agent-assessed: {agent_flagged} of {agent_total} flagged",
     "severity_line": "{hard_fail} hard fail · {strong_warning} strong warning · {context_warning} context warning",
     "audit_summary_heading": "**Audit summary**",
     "auto_detected_minihead": "**Auto-detected**",
     "agent_assessed_minihead": "**Agent-assessed**",
     "next_steps_heading": "**Next steps**",
-    "auto_detected_all_clear": "All {total} auto-detected checks clear.",
-    "agent_assessed_all_clear": "All {total} agent-assessed checks clear.",
+    "auto_detected_all_clear": "All {total} auto-detected tests clear.",
+    "agent_assessed_all_clear": "All {total} agent-assessed tests clear.",
     "agent_assessed_not_supplied": "No agent-assessed reading was supplied.",
-    "flagged_pattern_block": "{glyph} {name}: {quoted}. Action: {action}",
-    "flagged_pattern_block_no_quote": "{glyph} {name}. Action: {action}",
     "flagged_pattern_block_no_action": "{glyph} {name}: {quoted}",
     "flagged_pattern_block_no_quote_no_action": "{glyph} {name}",
     "agent_assessed_flagged_block": "{glyph} {name}",
     "agent_assessed_flagged_state": "{glyph} {name}: {value}",
+    "agent_assessed_flagged_state_with_advice": "{glyph} {name}: {advice}: {value}",
     "agent_assessed_flagged_composite_genre": "{glyph} {name}: {genre} genre detected",
     "category_subtable_heading": "**{category}**: {flagged} flagged of {total}",
-    "category_subtable_header": "| Pattern | Severity | Result | Detail |",
+    "category_subtable_header": "| Test | Severity | Result | Detail |",
     "category_subtable_separator": "| --- | --- | --- | --- |",
     "category_collapse": "**{category}**: {clear}/{total} clear",
     "agent_judgement_item_with_value": "- {label}, {status}: {value}",
     "agent_judgement_item_status_only": "- {label}, {status}",
-    "agent_judgement_finding_with_why": "  - \"{phrase}\": {why}",
-    "agent_judgement_finding_phrase_only": "  - \"{phrase}\"",
+    "agent_judgement_finding_with_why": "  - {advice}: {why}",
+    "agent_judgement_finding_phrase_only": "  - {advice}",
     "agent_judgement_genre_with_findings": "- {label}, {status}: {genre} genre detected.",
     "brief_note_auto_detected": "Checks the script runs against the text directly.",
     "brief_note_agent_assessed": "Checks that are judged by an LLM based on reading the whole draft.",
@@ -75,10 +250,26 @@
     "next_step_prompt_with_full_report": "Want the full coverage report, suggestions for edits, a full rewrite, or to save this audit as a file?",
     "next_step_prompt_full_report_mode": "Want suggestions for edits, a full rewrite, or to save this audit as a file?",
     "surface_scan_heading": "**Surface scan**",
-    "surface_scan_limitation": "Semantic reading was not run. This output is incomplete and cannot be used for Suggestions, Rewrite, or Write.",
-    "change_report_changes": "Changes made:",
-    "change_report_preserved": "Preserved:",
-    "change_report_remaining": "Remaining findings:",
-    "change_report_none": "none"
+    "surface_scan_limitation": "This scan covers surface checks only; Suggestions, Rewrite and Write need a full audit."
+  },
+  "context_measure_diagnostics": {
+    "no-anaphora": {
+      "inactive": "Too few sentences to check",
+      "clear": "Max anaphora run: {count}",
+      "found": "Found {count} consecutive sentences starting with '{opener}'"
+    },
+    "no-paragraph-anaphora": {
+      "clear": "Max paragraph-opener run: {count}",
+      "found": "Found {count} consecutive paragraphs opening with '{opener}'"
+    },
+    "no-this-chains": {
+      "clear": "Max 'This [verb]' run: {count}",
+      "found": "Found {count} consecutive 'This [verb]' sentences"
+    },
+    "no-negation-density": {
+      "inactive": "Skipped: short text ({words} words, need {minimum_words}+)",
+      "clear": "Negation markers: {count} ({rate:.1f} per 1000 words)",
+      "found": "Found {count} negation markers ({rate:.1f} per 1000 words)"
+    }
   }
 }

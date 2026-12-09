@@ -1,0 +1,523 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "human-eyes/scripts/contracts/audit-format-v3.json",
+  "title": "Human-eyes Audit report and work bundle",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/report"
+    },
+    {
+      "$ref": "#/$defs/workBundle"
+    }
+  ],
+  "$defs": {
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "coverage_mode",
+        "audit_status",
+        "categories",
+        "rewrite_comparison",
+        "aggregates",
+        "metadata"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "3"
+        },
+        "coverage_mode": {
+          "enum": [
+            "full",
+            "surface_only"
+          ]
+        },
+        "audit_status": {
+          "enum": [
+            "complete",
+            "incomplete"
+          ]
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/category"
+          }
+        },
+        "rewrite_comparison": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "status",
+                "answer",
+                "evidence",
+                "severity"
+              ],
+              "properties": {
+                "id": {
+                  "const": "rewrite_stance_drift"
+                },
+                "status": {
+                  "enum": [
+                    "clear",
+                    "flagged"
+                  ]
+                },
+                "answer": {},
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "severity": {
+                  "enum": [
+                    "hard_fail",
+                    "strong_warning",
+                    "context_warning"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "aggregates": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "programmatic",
+            "semantic",
+            "combined"
+          ],
+          "properties": {
+            "programmatic": {
+              "type": "object",
+              "description": "Counts of flagged auto-detected tests. Signal stacking has a separate verdict."
+            },
+            "semantic": {
+              "type": "object"
+            },
+            "combined": {
+              "type": "object",
+              "description": "The sum of flagged auto-detected and agent-assessed tests. The rewrite comparison is included in the agent total."
+            }
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema_version",
+            "grader_version",
+            "timestamp",
+            "run_id"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": "3"
+            },
+            "grader_version": {
+              "type": "string"
+            },
+            "timestamp": {
+              "type": "string"
+            },
+            "run_id": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "coverage_mode": {
+            "const": "full"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "audit_status": {
+            "const": "complete"
+          },
+          "rewrite_comparison": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "audit_status": {
+            "const": "incomplete"
+          },
+          "rewrite_comparison": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "workBundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "bindings",
+        "segments",
+        "categories",
+        "semantic_candidates",
+        "semantic_questions",
+        "semantic_answers"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "3"
+        },
+        "bindings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "content_sha256",
+            "registry_sha256",
+            "structure_sha256"
+          ],
+          "properties": {
+            "content_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "registry_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "structure_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "type",
+              "start_byte",
+              "end_byte"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "heading",
+                  "paragraph",
+                  "list_block",
+                  "slide_title",
+                  "caption"
+                ]
+              },
+              "start_byte": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end_byte": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/category"
+          }
+        },
+        "semantic_candidates": {
+          "type": "array"
+        },
+        "semantic_questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "prompt",
+              "verdicts",
+              "flagged_when"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "prompt": {
+                "type": "string"
+              },
+              "verdicts": {
+                "type": "object"
+              },
+              "flagged_when": {}
+            }
+          }
+        },
+        "semantic_answers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/semanticAnswer"
+          }
+        }
+      }
+    },
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "tests"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/autoTest"
+              },
+              {
+                "$ref": "#/$defs/agentTest"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "autoTest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "pattern",
+        "check",
+        "detectors",
+        "status",
+        "severity",
+        "quoted_phrases",
+        "method",
+        "evidence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "detectors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "enum": [
+            "clear",
+            "flagged",
+            "not_checked"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "hard_fail",
+            "strong_warning",
+            "context_warning"
+          ]
+        },
+        "quoted_phrases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "method": {
+          "const": "auto_detected"
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "metric"
+          ],
+          "properties": {
+            "metric": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "activation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "requirement",
+            "needed",
+            "observed"
+          ],
+          "properties": {
+            "requirement": {
+              "enum": [
+                "minimum_words",
+                "minimum_candidates",
+                "minimum_sentences",
+                "minimum_paragraphs",
+                "minimum_word_tokens",
+                "minimum_rated_words"
+              ]
+            },
+            "needed": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "observed": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "not_checked"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "activation"
+        ],
+        "properties": {
+          "quoted_phrases": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "activation"
+          ]
+        }
+      }
+    },
+    "agentTest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "pattern",
+        "check",
+        "detectors",
+        "status",
+        "severity",
+        "quoted_phrases",
+        "method",
+        "judgement_id",
+        "answer"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "check": {
+          "type": "string"
+        },
+        "detectors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "enum": [
+            "clear",
+            "flagged"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "hard_fail",
+            "strong_warning",
+            "context_warning"
+          ]
+        },
+        "quoted_phrases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "method": {
+          "const": "agent_assessed"
+        },
+        "judgement_id": {
+          "type": "string"
+        },
+        "answer": {}
+      }
+    },
+    "semanticAnswer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "answer",
+        "evidence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "clear",
+            "flagged"
+          ]
+        },
+        "answer": {},
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

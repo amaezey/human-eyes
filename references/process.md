@@ -4,7 +4,7 @@ Use this procedure after the source Audit and before returning generated prose.
 
 ## Read the complete Audit
 
-Suggestions and Rewrite require a complete source Audit. A surface-only scan cannot unlock either action. Read every deterministic finding, semantic answer, candidate span, and stated structure limitation before editing.
+Suggestions and Rewrite require a complete source Audit. A surface-only scan cannot unlock either action. Read every deterministic finding, semantic answer, and candidate span before editing.
 
 Write begins from the brief and still requires a complete Audit of the generated draft before return.
 

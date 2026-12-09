@@ -1,205 +1,180 @@
 """
-human_eyes.registries — Loaders for the pattern and judgement YAML registries.
+human_eyes.registries — Loaders for the catalogue, judgement and vocabulary registries.
 
-Schema for patterns.json (one record per check_id):
+patterns.json is the catalogue (patterns.schema.json; catalogue_tree.py): categories, each
+holding patterns, each holding tests. The audit report reads it by test: `test_for(test_id)`
+gives a test's category, `name`, severity and `what_to_do` as the catalogue holds them, and
+`tests_of_check(check_id)` the tests an engine check reports for, in the catalogue's order.
 
-    Required:
-        category: str — one of the eight catalogue category headings
-        short_name: str — human-readable label for the check
-        description: str — short "what it looks for" string
-        severity: str — "hard_fail" | "strong_warning" | "context_warning"
-        how_to_fix: str — fix advice; its first sentence is the audit action line
+Detection data is not stored here: the catalogue generates every pattern's Detection block
+deterministically (owner ruling 2026-08-24).
 
-    Detection data is not stored here: detection_spec.py generates every
-    pattern's Detection block deterministically (owner ruling 2026-08-24).
-
-    Optional (reserved for U8+):
-        references: list[str] — sources/citations
-        mode_actions: dict[str, str] — depth → action
-        structural: bool
-        below_threshold: bool — the check reports its count even when it
-            passes, so the report carries a **Below threshold** marker
-
-Loader fails fast on schema violations with field name and offending check_id.
+Loader fails fast on schema violations with field name and offending test id.
 """
 
+import importlib.util
 import json
+import sys
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+import code_labels
+
 PATTERNS_PATH = SCRIPT_DIR / "patterns.json"
-JUDGEMENT_PATH = SCRIPT_DIR / "judgement.json"
 VOCABULARY_PATH = SCRIPT_DIR / "vocabulary.json"
-
-REQUIRED_PATTERN_FIELDS = {
-    "category",
-    "short_name",
-    "description",
-    "severity",
-    "how_to_fix",
-    # The browser app's registry build requires these two as well. Guarding
-    # them here too means a missing field fails where the record is being
-    # edited, not later and somewhere else.
-    "pattern_number",
-    "patterns_md_heading",
-    "editor_guidance",
-    "editor_action_policy",
-}
-
-VALID_ACTION_POLICIES = {
-    "guidance-only",
-    "deterministic",
-    "detector-gated",
-    "judgment-required",
-    "variant",
-}
 
 VALID_SEVERITIES = {"hard_fail", "strong_warning", "context_warning"}
 
-VALID_CATEGORIES = {
-    "Content patterns",
-    "Language and grammar",
-    "Style",
-    "Communication",
-    "Filler and hedging",
-    "Sensory and atmospheric",
-    "Structural tells",
-    "Voice and register",
-    "Signal stacking",
-}
+REQUIRED_JUDGEMENT_FIELDS = code_labels.REQUIRED_JUDGEMENT_FIELDS
+VALID_JUDGEMENT_SCHEMA_TYPES = code_labels.VALID_JUDGEMENT_SCHEMA_TYPES
 
-REQUIRED_JUDGEMENT_FIELDS = {"id", "severity", "prompt", "answer_schema", "flagged_when"}
-VALID_JUDGEMENT_SCHEMA_TYPES = {"trichotomy", "state", "list", "composite"}
-
-_PATTERNS_CACHE = None
 _JUDGEMENT_CACHE = None
+_TREE_CACHE = None
+_TESTS_CACHE = None
 _VOCABULARY_CACHE = None
 
 
-def _validate_pattern(check_id, record):
-    if not isinstance(record, dict):
-        raise ValueError(
-            f"patterns.json[{check_id!r}]: record must be a dict, got {type(record).__name__}"
-        )
-    missing = REQUIRED_PATTERN_FIELDS - set(record)
-    if missing:
-        raise ValueError(
-            f"patterns.json[{check_id!r}]: missing required field(s) {sorted(missing)}"
-        )
-    if record["severity"] not in VALID_SEVERITIES:
-        raise ValueError(
-            f"patterns.json[{check_id!r}].severity: {record['severity']!r} not in {sorted(VALID_SEVERITIES)}"
-        )
-    if record["category"] not in VALID_CATEGORIES:
-        raise ValueError(
-            f"patterns.json[{check_id!r}].category: {record['category']!r} not in {sorted(VALID_CATEGORIES)}"
-        )
-    _validate_editor_fields(check_id, record)
+VALID_EDITOR_CATEGORIES = code_labels.VALID_EDITOR_CATEGORIES
 
 
-def _validate_editor_fields(check_id, record):
-    """Shape validation for the U2 editor fields. The evidence-kind, action-hint,
-    and interpolation-key truth lives in the shared TypeScript contract and is
-    enforced by the app build's registry generator; this loader guards presence and
-    non-emptiness so the Python side fails fast too.
+def _validate_editor_category(check_id, record):
+    """Shape validation for the required editor_category field: the PRODUCT.md
+    category (word or phrase, structure, whole text or manual). Nothing in the
+    data says anything about removal (removal ruling of 2026-09-12), so the old removal fields are defects.
     """
-    guidance = record["editor_guidance"]
-    if not isinstance(guidance, dict):
+    category = record.get("editor_category")
+    if not isinstance(category, str) or category not in VALID_EDITOR_CATEGORIES:
         raise ValueError(
-            f"patterns.json[{check_id!r}].editor_guidance: must be a dict"
+            f"patterns.json[{check_id!r}].editor_category: {category!r} not in {VALID_EDITOR_CATEGORIES}"
         )
-    for field in ("why", "fix"):
-        value = guidance.get(field)
-        if not isinstance(value, str) or not value.strip():
+    for stale in code_labels.STALE_REMOVAL_FIELDS:
+        if stale in record:
             raise ValueError(
-                f"patterns.json[{check_id!r}].editor_guidance.{field}: "
-                "must be a non-empty string"
+                f"patterns.json[{check_id!r}].{stale}: "
+                "removed by the Removal ruling of 2026-09-12"
             )
-    policy = record["editor_action_policy"]
-    if not isinstance(policy, dict):
-        raise ValueError(
-            f"patterns.json[{check_id!r}].editor_action_policy: must be a dict"
-        )
-    if policy.get("policy") not in VALID_ACTION_POLICIES:
-        raise ValueError(
-            f"patterns.json[{check_id!r}].editor_action_policy.policy: "
-            f"{policy.get('policy')!r} not in {sorted(VALID_ACTION_POLICIES)}"
-        )
-    reason = policy.get("reason")
-    if not isinstance(reason, str) or not reason.strip():
-        raise ValueError(
-            f"patterns.json[{check_id!r}].editor_action_policy.reason: "
-            "must be a non-empty string"
-        )
-    _validate_word_swaps(check_id, record)
+
+
+def _normalise_apostrophes(value):
+    return value.replace("\u2019", "'")
 
 
 def _validate_word_swaps(check_id, record):
-    """Shape validation for the optional editor_word_swaps map: watched
-    headword/family -> 1-3 plain replacements. Whether a key is genuinely a
-    word the check's detector watches is validated against the extracted
-    check data by the app build's registry generator; this loader guards shape only.
+    """The rule on word_swaps that its schema cannot state: a record's frame, when it has one, is the
+    phrase the edit covers and contains its own watched key (apostrophe spelling aside). The shape of
+    the map and of each record, and each part's length and characters, are patterns.schema.json's,
+    checked when the catalogue loads. Whether a key is genuinely a word the check's detector watches
+    is validated against the extracted check data in the app build.
     """
-    if "editor_word_swaps" not in record:
+    swaps = record.get("word_swaps")
+    if not isinstance(swaps, dict):
         return
-    swaps = record["editor_word_swaps"]
-    if not isinstance(swaps, dict) or not swaps:
-        raise ValueError(
-            f"patterns.json[{check_id!r}].editor_word_swaps: must be a non-empty dict"
-        )
-    for key, replacements in swaps.items():
-        if not isinstance(key, str) or not key.strip():
-            raise ValueError(
-                f"patterns.json[{check_id!r}].editor_word_swaps: empty key"
-            )
-        if not isinstance(replacements, list) or not 1 <= len(replacements) <= 3:
-            raise ValueError(
-                f"patterns.json[{check_id!r}].editor_word_swaps[{key!r}]: "
-                "must be a list of 1-3 replacements"
-            )
-        seen = set()
-        for replacement in replacements:
-            # "" means "remove the word" (the product rules, Word swaps); blank
-            # whitespace is still a defect.
-            if not isinstance(replacement, str) or (replacement != "" and not replacement.strip()):
+    for key, entries in swaps.items():
+        for entry in entries:
+            frame = entry["frame"]
+            if frame is not None and _normalise_apostrophes(key.lower()) not in _normalise_apostrophes(frame.lower()):
                 raise ValueError(
-                    f"patterns.json[{check_id!r}].editor_word_swaps[{key!r}]: "
-                    "replacements must be strings, and blank only when empty"
+                    f"patterns.json[{check_id!r}].word_swaps[{key!r}]: "
+                    f"frame {frame!r} does not contain its own key"
                 )
-            if replacement in seen:
-                raise ValueError(
-                    f"patterns.json[{check_id!r}].editor_word_swaps[{key!r}]: "
-                    f"duplicate replacement {replacement!r}"
-                )
-            seen.add(replacement)
 
 
-def load_patterns():
-    """Load and validate patterns.json, returning only per-check records.
+def _catalogue_helpers():
+    """catalogue_tree.py beside this file, whatever sys.path holds (direct CLI,
+    package import, or a module loaded by file path in tests)."""
+    module = sys.modules.get("catalogue_tree")
+    if module is not None and Path(getattr(module, "__file__", "")).resolve() == SCRIPT_DIR / "catalogue_tree.py":
+        return module
+    spec = importlib.util.spec_from_file_location("catalogue_tree", SCRIPT_DIR / "catalogue_tree.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["catalogue_tree"] = module
+    spec.loader.exec_module(module)
+    return module
 
-    Underscore-prefixed top-level keys (`_meta`, `_extra_entries`) carry
-    page-level catalogue prose and are filtered
-    out of the per-check view returned here. Cached after first call.
-    """
-    global _PATTERNS_CACHE
-    if _PATTERNS_CACHE is None:
-        data = json.loads(PATTERNS_PATH.read_text())
-        if not isinstance(data, dict):
-            raise ValueError(
-                "patterns.json: top-level must be a mapping of check_id → record"
-            )
-        per_check = {k: v for k, v in data.items() if not k.startswith("_")}
-        for check_id, record in per_check.items():
-            _validate_pattern(check_id, record)
-        _PATTERNS_CACHE = per_check
-    return _PATTERNS_CACHE
+
+def _validated_tree():
+    """The catalogue file, read and validated once (catalogue_tree.load); every loader below projects from it."""
+    global _TREE_CACHE
+    if _TREE_CACHE is None:
+        _TREE_CACHE = _catalogue_helpers().load(PATTERNS_PATH, resolve_word_swaps=False)
+    return _TREE_CACHE
+
+
+def load_catalogue_tree(*, resolve_word_swaps=True):
+    """A copy of the validated catalogue, with shared word_swaps expanded unless the caller needs their source."""
+    return _catalogue_helpers().with_same_text(_validated_tree(), resolve_word_swaps=resolve_word_swaps)
+
+
+def catalogue_tests():
+    """By test id, in the catalogue's order: the test's check, its category's `name`, and the fields the
+    report shows (`name`, `severity`, `what_to_do`), read from the validated catalogue. The editor rules of
+    every test an engine check reports for are checked here as well. Cached after first call."""
+    global _TESTS_CACHE
+    if _TESTS_CACHE is None:
+        helpers = _catalogue_helpers()
+        agents = {record["id"] for record in load_judgement()["records"]}
+        tests = {}
+        for category, _pattern, test in helpers.tests_of(_validated_tree()):
+            check = helpers.check_of(test)
+            if check not in agents:
+                _validate_word_swaps(test["id"], test)
+                _validate_editor_category(test["id"], test)
+            tests[test["id"]] = {"id": test["id"], "check": check, "category": category["name"],
+                                 "name": test["name"], "severity": test["severity"], "what_to_do": test["what_to_do"]}
+        _TESTS_CACHE = tests
+    return _TESTS_CACHE
+
+
+def test_for(test_id):
+    """One test as the report shows it: its id, check, category name, `name`, `severity` and `what_to_do`.
+    Raises KeyError for an id the catalogue does not hold."""
+    tests = catalogue_tests()
+    if test_id not in tests:
+        raise KeyError(f"Unknown test id {test_id!r}")
+    return tests[test_id]
+
+
+def tests_of_check(check_id):
+    """The tests an engine check reports for, in the catalogue's order: one for most checks, several for a
+    check whose tests split. Raises KeyError for a check the catalogue does not hold."""
+    found = [test for test in catalogue_tests().values() if test["check"] == check_id]
+    if not found:
+        raise KeyError(f"Unknown check id {check_id!r}")
+    return found
+
+
+def category_of_check(check_id):
+    """The `name` of the catalogue category that holds a check's tests."""
+    return tests_of_check(check_id)[0]["category"]
+
+
+def check_name(check_id):
+    """A check's catalogue name: its test's `name`, or for a check whose tests split, the `name` of the pattern
+    that holds them (PD-425)."""
+    helpers = _catalogue_helpers()
+    for _category, pattern, test in helpers.tests_of(_validated_tree()):
+        if helpers.check_of(test) == check_id:
+            return helpers.check_name(test, pattern)
+    raise KeyError(f"Unknown check id {check_id!r}")
+
+
+def category_names():
+    """The catalogue's category names, in its order."""
+    return [category["name"] for category in _validated_tree()["categories"]]
+
+
+def test_order():
+    """By test id, its place in the catalogue's order."""
+    return {test_id: index for index, test_id in enumerate(catalogue_tests())}
 
 
 def load_judgement():
-    """Load and validate judgement.json. Cached after first call."""
+    """The questions put to an AI agent, read from the catalogue and validated. Cached after first call."""
     global _JUDGEMENT_CACHE
     if _JUDGEMENT_CACHE is None:
-        data = json.loads(JUDGEMENT_PATH.read_text())
+        data = _catalogue_helpers().judgement_of(load_catalogue_tree())
         _validate_judgement(data)
         _JUDGEMENT_CACHE = data
     return _JUDGEMENT_CACHE
@@ -208,56 +183,45 @@ def load_judgement():
 def _validate_judgement(data):
     if not isinstance(data, dict):
         raise ValueError(
-            f"judgement.json: top-level must be a mapping, got {type(data).__name__}"
+            f"agent questions: top-level must be a mapping, got {type(data).__name__}"
         )
     if data.get("schema_version") != "1":
         raise ValueError(
-            f"judgement.json.schema_version: expected '1', got {data.get('schema_version')!r}"
+            f"agent questions.schema_version: expected '1', got {data.get('schema_version')!r}"
         )
     records = data.get("records")
     if not isinstance(records, list) or not records:
-        raise ValueError("judgement.json.records: must be a non-empty list")
+        raise ValueError("agent questions: must be a non-empty list")
     seen = set()
     for index, record in enumerate(records):
         if not isinstance(record, dict):
             raise ValueError(
-                f"judgement.json.records[{index}]: record must be a dict, got {type(record).__name__}"
+                f"agent questions[{index}]: record must be a dict, got {type(record).__name__}"
             )
         item_id = record.get("id", f"<record {index}>")
         missing = REQUIRED_JUDGEMENT_FIELDS - set(record)
         if missing:
             raise ValueError(
-                f"judgement.json[{item_id!r}]: missing required field(s) {sorted(missing)}"
+                f"agent question[{item_id!r}]: missing required field(s) {sorted(missing)}"
             )
         if item_id in seen:
-            raise ValueError(f"judgement.json[{item_id!r}]: duplicate id")
+            raise ValueError(f"agent question[{item_id!r}]: duplicate id")
         seen.add(item_id)
         if record["severity"] not in VALID_SEVERITIES:
             raise ValueError(
-                f"judgement.json[{item_id!r}].severity: {record['severity']!r} not in {sorted(VALID_SEVERITIES)}"
+                f"agent question[{item_id!r}].severity: {record['severity']!r} not in {sorted(VALID_SEVERITIES)}"
             )
         answer_schema = record["answer_schema"]
         if not isinstance(answer_schema, dict):
             raise ValueError(
-                f"judgement.json[{item_id!r}].answer_schema: must be a dict"
+                f"agent question[{item_id!r}].answer_schema: must be a dict"
             )
         schema_type = answer_schema.get("type")
         if schema_type not in VALID_JUDGEMENT_SCHEMA_TYPES:
             raise ValueError(
-                f"judgement.json[{item_id!r}].answer_schema.type: "
+                f"agent question[{item_id!r}].answer_schema.type: "
                 f"{schema_type!r} not in {sorted(VALID_JUDGEMENT_SCHEMA_TYPES)}"
             )
-
-
-def pattern_for(check_id):
-    """Look up a pattern record by check_id. Raises KeyError with known ids if missing."""
-    patterns = load_patterns()
-    if check_id not in patterns:
-        known = sorted(patterns.keys())
-        raise KeyError(
-            f"Unknown check_id {check_id!r}. {len(known)} known ids; first 10: {known[:10]}"
-        )
-    return patterns[check_id]
 
 
 def judgement_for(item_id):
@@ -269,53 +233,22 @@ def judgement_for(item_id):
     raise KeyError(f"Unknown agent-judgement id {item_id!r}")
 
 
-_DEFAULT_METADATA = {
-    "severity": "context_warning",
-    "guidance": "Review in context.",
-}
+def agent_advice_for(item_id):
+    """The `advice` line of the agent-judged test `item_id`: its one record's `line`, which the audit shows in
+    front of the agent's reason (PD-395). None for an id that is no catalogue test, such as the rewrite comparison."""
+    for _, _, test in _catalogue_helpers().tests_of(_validated_tree()):
+        if test["id"] == item_id:
+            (record,) = test["advice"]
+            return record["line"]
+    return None
 
 
-def _first_sentence(text):
-    """First sentence of a fix text: the first line, cut at the first ". "
-    boundary; the whole first line when it has no such boundary. Mirrors
-    firstSentence in the browser app's finding popup.
-    """
-    first_line = text.split("\n", 1)[0].strip()
-    boundary = first_line.find(". ")
-    return first_line if boundary == -1 else first_line[: boundary + 1]
-
-
-def metadata_for(check_id):
-    """Return the metadata subset (severity, guidance) for byte-compatible
-    annotation in grade.py.
-
-    The "guidance" value is the first sentence of the record's how_to_fix
-    (a required field). The key name stays "guidance" because grade.py's
-    annotation contract is keyed on it.
-
-    Falls back to the legacy default when check_id is unknown — preserves
-    annotate_result's pre-U7 behaviour.
-    """
-    try:
-        rec = pattern_for(check_id)
-    except KeyError:
-        return dict(_DEFAULT_METADATA)
-    meta = {"severity": rec["severity"]}
-    meta["guidance"] = _first_sentence(rec["how_to_fix"])
-    return meta
-
-
-def report_text_for(check_id):
-    """Return (short_name, description) for byte-compatible labels.
-
-    Falls back to the legacy default when check_id is unknown — preserves
-    check_report_text's pre-U7 behaviour.
-    """
-    try:
-        rec = pattern_for(check_id)
-    except KeyError:
-        return (check_id.replace("-", " ").title(), "Checks for this AI-writing signal.")
-    return (rec["short_name"], rec["description"])
+def severity_of(check_id):
+    """A check's severity: its tests', which the catalogue holds the same on every test of one check."""
+    severities = {test["severity"] for test in tests_of_check(check_id)}
+    if len(severities) != 1:
+        raise ValueError(f"tests of {check_id!r} differ in severity: {sorted(severities)}")
+    return severities.pop()
 
 
 # ---------------------------------------------------------------------------
@@ -391,23 +324,7 @@ def severity_label(severity):
     return _resolve_vocab_path(f"severity_labels.{severity}")
 
 
-def action_label(action):
-    """User-facing label for a recommended-action key."""
-    return _resolve_vocab_path(f"action_labels.{action}")
-
-
 def status_label(status):
     """User-facing label for a check status (clear/flagged/none)."""
     return _resolve_vocab_path(f"status_labels.{status}")
 
-
-def signal_stacking_status(triggered):
-    """Word for signal-stacking status — 'triggered' or 'clear'."""
-    return _resolve_vocab_path(
-        "signal_stacking_status." + ("triggered" if triggered else "clear")
-    )
-
-
-def depth_consequence_text(severity):
-    """Per-severity depth-consequence sentence."""
-    return _resolve_vocab_path(f"depth_consequence.{severity}")

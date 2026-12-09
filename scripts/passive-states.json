@@ -1,0 +1,2851 @@
+{
+ "source": "UniversalDependencies/UD_English-EWT at 4a4d77f599ea53cc405f85d0cec4b2f14f81d42b: participle-shaped words after a form of be, tagged ADJ+cop (a state) or VERB+aux:pass (a passive)",
+ "licence": "UD_English-EWT is released under CC BY-SA 4.0",
+ "rule": "seed list from the published sources; a seed word is dropped when the treebank shows passive uses >= 3 and > 2 x state uses; a word is added when it shows state uses >= 3 and > 2 x passive uses",
+ "states": [
+  "advanced",
+  "aged",
+  "alleged",
+  "armed",
+  "ashamed",
+  "based",
+  "beloved",
+  "bored",
+  "committed",
+  "complicated",
+  "concerned",
+  "confused",
+  "convinced",
+  "crowded",
+  "dedicated",
+  "delighted",
+  "detailed",
+  "determined",
+  "disappointed",
+  "educated",
+  "embarrassed",
+  "embedded",
+  "engaged",
+  "entrenched",
+  "excited",
+  "exhausted",
+  "experienced",
+  "focused",
+  "frightened",
+  "gifted",
+  "gone",
+  "impressed",
+  "interested",
+  "involved",
+  "known",
+  "mixed",
+  "motivated",
+  "naked",
+  "overpriced",
+  "pleased",
+  "prepared",
+  "privileged",
+  "qualified",
+  "related",
+  "sacred",
+  "satisfied",
+  "scared",
+  "shocked",
+  "skilled",
+  "sophisticated",
+  "stuck",
+  "stunned",
+  "surprised",
+  "talented",
+  "tired",
+  "unexpected",
+  "united",
+  "unmanned",
+  "unprecedented",
+  "unwilling",
+  "wicked",
+  "willing",
+  "worried"
+ ],
+ "seed": [
+  "advanced",
+  "aged",
+  "alleged",
+  "armed",
+  "ashamed",
+  "based",
+  "beloved",
+  "bored",
+  "committed",
+  "complicated",
+  "concerned",
+  "confused",
+  "convinced",
+  "crowded",
+  "dedicated",
+  "delighted",
+  "detailed",
+  "determined",
+  "disappointed",
+  "educated",
+  "embarrassed",
+  "embedded",
+  "engaged",
+  "entrenched",
+  "established",
+  "excited",
+  "exhausted",
+  "experienced",
+  "filled",
+  "focused",
+  "frightened",
+  "gifted",
+  "informed",
+  "interested",
+  "involved",
+  "known",
+  "limited",
+  "mixed",
+  "motivated",
+  "naked",
+  "pleased",
+  "prepared",
+  "qualified",
+  "related",
+  "sacred",
+  "satisfied",
+  "scared",
+  "shocked",
+  "skilled",
+  "sophisticated",
+  "stunned",
+  "supposed",
+  "surprised",
+  "talented",
+  "tired",
+  "unexpected",
+  "united",
+  "unprecedented",
+  "unwilling",
+  "used",
+  "wicked",
+  "willing",
+  "worried"
+ ],
+ "dropped_by_treebank": [
+  "established",
+  "filled",
+  "informed",
+  "limited",
+  "supposed",
+  "used"
+ ],
+ "added_by_treebank": [
+  "gone",
+  "impressed",
+  "overpriced",
+  "privileged",
+  "stuck"
+ ],
+ "kept_by_catalogue": {
+  "based": "the B10 when_to_keep text promises `is based on` is not counted",
+  "known": "the B10 when_to_keep text promises `is known for` is not counted"
+ },
+ "added_by_decision": {
+  "unmanned": "a state in the UD English Web Treebank (1 state use, 0 passive), below MIN_USES; a state list word by the owner's decision of 2026-10-28 (U11.D1 un-verbs record)"
+ },
+ "counts": {
+  "abducted": {
+   "state": 0,
+   "passive": 1
+  },
+  "accepted": {
+   "state": 0,
+   "passive": 6
+  },
+  "accommodated": {
+   "state": 0,
+   "passive": 1
+  },
+  "accompanied": {
+   "state": 0,
+   "passive": 1
+  },
+  "accomplished": {
+   "state": 0,
+   "passive": 1
+  },
+  "accused": {
+   "state": 0,
+   "passive": 1
+  },
+  "achieved": {
+   "state": 0,
+   "passive": 2
+  },
+  "acknowledged": {
+   "state": 0,
+   "passive": 1
+  },
+  "acted": {
+   "state": 0,
+   "passive": 2
+  },
+  "added": {
+   "state": 0,
+   "passive": 8
+  },
+  "addressed": {
+   "state": 0,
+   "passive": 4
+  },
+  "adhered": {
+   "state": 0,
+   "passive": 1
+  },
+  "adjusted": {
+   "state": 0,
+   "passive": 5
+  },
+  "administered": {
+   "state": 0,
+   "passive": 1
+  },
+  "admitted": {
+   "state": 0,
+   "passive": 1
+  },
+  "advanced": {
+   "state": 1,
+   "passive": 0
+  },
+  "advertised": {
+   "state": 0,
+   "passive": 1
+  },
+  "advised": {
+   "state": 0,
+   "passive": 5
+  },
+  "affected": {
+   "state": 1,
+   "passive": 2
+  },
+  "agreed": {
+   "state": 0,
+   "passive": 2
+  },
+  "airlifted": {
+   "state": 0,
+   "passive": 1
+  },
+  "alleged": {
+   "state": 0,
+   "passive": 2
+  },
+  "allocated": {
+   "state": 0,
+   "passive": 1
+  },
+  "allowed": {
+   "state": 0,
+   "passive": 13
+  },
+  "amazed": {
+   "state": 2,
+   "passive": 1
+  },
+  "amplifiaed": {
+   "state": 0,
+   "passive": 1
+  },
+  "announced": {
+   "state": 0,
+   "passive": 7
+  },
+  "annoyed": {
+   "state": 2,
+   "passive": 0
+  },
+  "answered": {
+   "state": 0,
+   "passive": 2
+  },
+  "appalled": {
+   "state": 1,
+   "passive": 1
+  },
+  "applied": {
+   "state": 0,
+   "passive": 1
+  },
+  "appointed": {
+   "state": 0,
+   "passive": 1
+  },
+  "appreciated": {
+   "state": 0,
+   "passive": 15
+  },
+  "appropriated": {
+   "state": 0,
+   "passive": 1
+  },
+  "approved": {
+   "state": 0,
+   "passive": 7
+  },
+  "argued": {
+   "state": 0,
+   "passive": 2
+  },
+  "arranged": {
+   "state": 0,
+   "passive": 1
+  },
+  "arrested": {
+   "state": 0,
+   "passive": 9
+  },
+  "ashamed": {
+   "state": 1,
+   "passive": 0
+  },
+  "asked": {
+   "state": 0,
+   "passive": 4
+  },
+  "aspected": {
+   "state": 0,
+   "passive": 1
+  },
+  "assassinated": {
+   "state": 0,
+   "passive": 3
+  },
+  "assaulted": {
+   "state": 0,
+   "passive": 1
+  },
+  "assembled": {
+   "state": 0,
+   "passive": 1
+  },
+  "assigned": {
+   "state": 0,
+   "passive": 10
+  },
+  "associated": {
+   "state": 0,
+   "passive": 3
+  },
+  "assured": {
+   "state": 0,
+   "passive": 2
+  },
+  "astonished": {
+   "state": 1,
+   "passive": 0
+  },
+  "attached": {
+   "state": 0,
+   "passive": 42
+  },
+  "attacked": {
+   "state": 0,
+   "passive": 3
+  },
+  "attended": {
+   "state": 0,
+   "passive": 4
+  },
+  "attributed": {
+   "state": 0,
+   "passive": 1
+  },
+  "averted": {
+   "state": 0,
+   "passive": 1
+  },
+  "avoided": {
+   "state": 0,
+   "passive": 1
+  },
+  "awarded": {
+   "state": 0,
+   "passive": 4
+  },
+  "backed": {
+   "state": 0,
+   "passive": 2
+  },
+  "banned": {
+   "state": 0,
+   "passive": 2
+  },
+  "barren": {
+   "state": 1,
+   "passive": 0
+  },
+  "based": {
+   "state": 0,
+   "passive": 14
+  },
+  "beat": {
+   "state": 0,
+   "passive": 2
+  },
+  "befuddled": {
+   "state": 0,
+   "passive": 2
+  },
+  "begun": {
+   "state": 0,
+   "passive": 1
+  },
+  "believed": {
+   "state": 0,
+   "passive": 4
+  },
+  "bent": {
+   "state": 1,
+   "passive": 1
+  },
+  "bilked": {
+   "state": 0,
+   "passive": 1
+  },
+  "billed": {
+   "state": 0,
+   "passive": 1
+  },
+  "blacklined": {
+   "state": 0,
+   "passive": 2
+  },
+  "blasted": {
+   "state": 0,
+   "passive": 1
+  },
+  "blessed": {
+   "state": 0,
+   "passive": 2
+  },
+  "blown": {
+   "state": 0,
+   "passive": 3
+  },
+  "bombed": {
+   "state": 0,
+   "passive": 2
+  },
+  "bonded": {
+   "state": 0,
+   "passive": 1
+  },
+  "booked": {
+   "state": 0,
+   "passive": 7
+  },
+  "born": {
+   "state": 0,
+   "passive": 16
+  },
+  "bound": {
+   "state": 2,
+   "passive": 0
+  },
+  "brazen": {
+   "state": 1,
+   "passive": 0
+  },
+  "breached": {
+   "state": 0,
+   "passive": 1
+  },
+  "bred": {
+   "state": 0,
+   "passive": 1
+  },
+  "briefed": {
+   "state": 0,
+   "passive": 1
+  },
+  "broadcast": {
+   "state": 0,
+   "passive": 1
+  },
+  "broken": {
+   "state": 2,
+   "passive": 1
+  },
+  "brought": {
+   "state": 0,
+   "passive": 5
+  },
+  "buried": {
+   "state": 0,
+   "passive": 1
+  },
+  "calculated": {
+   "state": 0,
+   "passive": 2
+  },
+  "called": {
+   "state": 0,
+   "passive": 19
+  },
+  "cancelled": {
+   "state": 0,
+   "passive": 2
+  },
+  "captured": {
+   "state": 0,
+   "passive": 3
+  },
+  "cared": {
+   "state": 0,
+   "passive": 1
+  },
+  "carried": {
+   "state": 0,
+   "passive": 1
+  },
+  "cast": {
+   "state": 0,
+   "passive": 1
+  },
+  "caught": {
+   "state": 0,
+   "passive": 2
+  },
+  "caused": {
+   "state": 0,
+   "passive": 2
+  },
+  "censored": {
+   "state": 0,
+   "passive": 2
+  },
+  "challenged": {
+   "state": 0,
+   "passive": 1
+  },
+  "changed": {
+   "state": 0,
+   "passive": 6
+  },
+  "channeled": {
+   "state": 0,
+   "passive": 1
+  },
+  "characterized": {
+   "state": 0,
+   "passive": 2
+  },
+  "charge": {
+   "state": 0,
+   "passive": 1
+  },
+  "charged": {
+   "state": 0,
+   "passive": 9
+  },
+  "chased": {
+   "state": 0,
+   "passive": 1
+  },
+  "checked": {
+   "state": 0,
+   "passive": 4
+  },
+  "circulated": {
+   "state": 0,
+   "passive": 1
+  },
+  "claimed": {
+   "state": 0,
+   "passive": 1
+  },
+  "classified": {
+   "state": 1,
+   "passive": 0
+  },
+  "cleaned": {
+   "state": 0,
+   "passive": 8
+  },
+  "cleared": {
+   "state": 0,
+   "passive": 1
+  },
+  "closed": {
+   "state": 2,
+   "passive": 3
+  },
+  "clubbed": {
+   "state": 0,
+   "passive": 1
+  },
+  "collected": {
+   "state": 0,
+   "passive": 1
+  },
+  "committed": {
+   "state": 3,
+   "passive": 2
+  },
+  "compared": {
+   "state": 0,
+   "passive": 1
+  },
+  "completed": {
+   "state": 0,
+   "passive": 5
+  },
+  "complicated": {
+   "state": 4,
+   "passive": 0
+  },
+  "complimented": {
+   "state": 0,
+   "passive": 1
+  },
+  "composed": {
+   "state": 0,
+   "passive": 2
+  },
+  "comprised": {
+   "state": 0,
+   "passive": 1
+  },
+  "concentrated": {
+   "state": 0,
+   "passive": 1
+  },
+  "concerned": {
+   "state": 17,
+   "passive": 0
+  },
+  "conducted": {
+   "state": 0,
+   "passive": 2
+  },
+  "conferenced": {
+   "state": 0,
+   "passive": 2
+  },
+  "confined": {
+   "state": 0,
+   "passive": 2
+  },
+  "confirmed": {
+   "state": 0,
+   "passive": 1
+  },
+  "confiscated": {
+   "state": 0,
+   "passive": 1
+  },
+  "confused": {
+   "state": 4,
+   "passive": 1
+  },
+  "connected": {
+   "state": 0,
+   "passive": 1
+  },
+  "conned": {
+   "state": 0,
+   "passive": 1
+  },
+  "considered": {
+   "state": 0,
+   "passive": 12
+  },
+  "consulted": {
+   "state": 0,
+   "passive": 1
+  },
+  "contacted": {
+   "state": 0,
+   "passive": 2
+  },
+  "contained": {
+   "state": 0,
+   "passive": 2
+  },
+  "contaminated": {
+   "state": 0,
+   "passive": 1
+  },
+  "contracted": {
+   "state": 0,
+   "passive": 1
+  },
+  "convicted": {
+   "state": 0,
+   "passive": 1
+  },
+  "cooked": {
+   "state": 0,
+   "passive": 6
+  },
+  "counted": {
+   "state": 0,
+   "passive": 3
+  },
+  "covered": {
+   "state": 0,
+   "passive": 6
+  },
+  "cracked": {
+   "state": 0,
+   "passive": 1
+  },
+  "created": {
+   "state": 0,
+   "passive": 1
+  },
+  "crippled": {
+   "state": 1,
+   "passive": 0
+  },
+  "criticized": {
+   "state": 0,
+   "passive": 1
+  },
+  "crowded": {
+   "state": 1,
+   "passive": 0
+  },
+  "cured": {
+   "state": 0,
+   "passive": 3
+  },
+  "cut": {
+   "state": 0,
+   "passive": 4
+  },
+  "damaged": {
+   "state": 0,
+   "passive": 1
+  },
+  "danced": {
+   "state": 0,
+   "passive": 1
+  },
+  "dated": {
+   "state": 0,
+   "passive": 1
+  },
+  "dealt": {
+   "state": 0,
+   "passive": 1
+  },
+  "decided": {
+   "state": 0,
+   "passive": 1
+  },
+  "declared": {
+   "state": 0,
+   "passive": 2
+  },
+  "decorated": {
+   "state": 0,
+   "passive": 2
+  },
+  "deemed": {
+   "state": 0,
+   "passive": 1
+  },
+  "defanged": {
+   "state": 0,
+   "passive": 1
+  },
+  "defeated": {
+   "state": 0,
+   "passive": 3
+  },
+  "defined": {
+   "state": 0,
+   "passive": 2
+  },
+  "dehydrated": {
+   "state": 2,
+   "passive": 0
+  },
+  "delayed": {
+   "state": 0,
+   "passive": 1
+  },
+  "deleted": {
+   "state": 0,
+   "passive": 1
+  },
+  "delighted": {
+   "state": 3,
+   "passive": 0
+  },
+  "delivered": {
+   "state": 0,
+   "passive": 6
+  },
+  "deluded": {
+   "state": 0,
+   "passive": 1
+  },
+  "demonstrated": {
+   "state": 0,
+   "passive": 2
+  },
+  "deployed": {
+   "state": 0,
+   "passive": 4
+  },
+  "deported": {
+   "state": 0,
+   "passive": 1
+  },
+  "derived": {
+   "state": 0,
+   "passive": 1
+  },
+  "described": {
+   "state": 0,
+   "passive": 4
+  },
+  "designated": {
+   "state": 0,
+   "passive": 1
+  },
+  "designed": {
+   "state": 0,
+   "passive": 7
+  },
+  "desired": {
+   "state": 0,
+   "passive": 3
+  },
+  "destroyed": {
+   "state": 0,
+   "passive": 4
+  },
+  "detailed": {
+   "state": 1,
+   "passive": 0
+  },
+  "detained": {
+   "state": 0,
+   "passive": 3
+  },
+  "determined": {
+   "state": 6,
+   "passive": 2
+  },
+  "detonated": {
+   "state": 0,
+   "passive": 1
+  },
+  "developed": {
+   "state": 0,
+   "passive": 1
+  },
+  "devoted": {
+   "state": 1,
+   "passive": 0
+  },
+  "diagnosed": {
+   "state": 0,
+   "passive": 1
+  },
+  "directed": {
+   "state": 0,
+   "passive": 1
+  },
+  "disappointed": {
+   "state": 6,
+   "passive": 6
+  },
+  "disclosed": {
+   "state": 0,
+   "passive": 1
+  },
+  "discouraged": {
+   "state": 1,
+   "passive": 0
+  },
+  "discovered": {
+   "state": 0,
+   "passive": 1
+  },
+  "discussed": {
+   "state": 0,
+   "passive": 4
+  },
+  "disenfranchised": {
+   "state": 0,
+   "passive": 1
+  },
+  "dismissed": {
+   "state": 0,
+   "passive": 2
+  },
+  "dispatched": {
+   "state": 0,
+   "passive": 1
+  },
+  "displaced": {
+   "state": 0,
+   "passive": 1
+  },
+  "dissatisfied": {
+   "state": 1,
+   "passive": 0
+  },
+  "distorted": {
+   "state": 0,
+   "passive": 1
+  },
+  "distributed": {
+   "state": 0,
+   "passive": 3
+  },
+  "divided": {
+   "state": 0,
+   "passive": 1
+  },
+  "dominated": {
+   "state": 0,
+   "passive": 2
+  },
+  "donated": {
+   "state": 0,
+   "passive": 1
+  },
+  "done": {
+   "state": 10,
+   "passive": 25
+  },
+  "downloaded": {
+   "state": 0,
+   "passive": 2
+  },
+  "downtrodden": {
+   "state": 1,
+   "passive": 0
+  },
+  "dragged": {
+   "state": 0,
+   "passive": 2
+  },
+  "draped": {
+   "state": 0,
+   "passive": 1
+  },
+  "drawn": {
+   "state": 0,
+   "passive": 3
+  },
+  "drenched": {
+   "state": 0,
+   "passive": 1
+  },
+  "driven": {
+   "state": 0,
+   "passive": 2
+  },
+  "dropped": {
+   "state": 0,
+   "passive": 1
+  },
+  "drunk": {
+   "state": 1,
+   "passive": 0
+  },
+  "dueled": {
+   "state": 0,
+   "passive": 1
+  },
+  "duped": {
+   "state": 0,
+   "passive": 1
+  },
+  "e-mailed": {
+   "state": 0,
+   "passive": 1
+  },
+  "eaten": {
+   "state": 0,
+   "passive": 1
+  },
+  "eclipsed": {
+   "state": 0,
+   "passive": 1
+  },
+  "effected": {
+   "state": 0,
+   "passive": 2
+  },
+  "elected": {
+   "state": 0,
+   "passive": 6
+  },
+  "eliminated": {
+   "state": 0,
+   "passive": 2
+  },
+  "embarrased": {
+   "state": 1,
+   "passive": 0
+  },
+  "embarrassed": {
+   "state": 1,
+   "passive": 0
+  },
+  "employed": {
+   "state": 0,
+   "passive": 4
+  },
+  "encircled": {
+   "state": 0,
+   "passive": 1
+  },
+  "enclosed": {
+   "state": 0,
+   "passive": 1
+  },
+  "engaged": {
+   "state": 0,
+   "passive": 2
+  },
+  "enriched": {
+   "state": 0,
+   "passive": 1
+  },
+  "enrolled": {
+   "state": 0,
+   "passive": 1
+  },
+  "ensured": {
+   "state": 0,
+   "passive": 1
+  },
+  "entered": {
+   "state": 0,
+   "passive": 1
+  },
+  "equipped": {
+   "state": 0,
+   "passive": 2
+  },
+  "established": {
+   "state": 0,
+   "passive": 4
+  },
+  "estimated": {
+   "state": 0,
+   "passive": 3
+  },
+  "evacuated": {
+   "state": 0,
+   "passive": 1
+  },
+  "evaluated": {
+   "state": 0,
+   "passive": 1
+  },
+  "exceeded": {
+   "state": 0,
+   "passive": 1
+  },
+  "excepted": {
+   "state": 0,
+   "passive": 1
+  },
+  "excited": {
+   "state": 6,
+   "passive": 0
+  },
+  "excluded": {
+   "state": 0,
+   "passive": 2
+  },
+  "exhausted": {
+   "state": 0,
+   "passive": 1
+  },
+  "expanded": {
+   "state": 0,
+   "passive": 1
+  },
+  "expected": {
+   "state": 0,
+   "passive": 4
+  },
+  "experienced": {
+   "state": 1,
+   "passive": 1
+  },
+  "expired": {
+   "state": 2,
+   "passive": 0
+  },
+  "explained": {
+   "state": 0,
+   "passive": 1
+  },
+  "exploited": {
+   "state": 0,
+   "passive": 1
+  },
+  "exposed": {
+   "state": 0,
+   "passive": 3
+  },
+  "expulse": {
+   "state": 0,
+   "passive": 1
+  },
+  "extended": {
+   "state": 0,
+   "passive": 1
+  },
+  "exterminated": {
+   "state": 0,
+   "passive": 1
+  },
+  "extradited": {
+   "state": 0,
+   "passive": 2
+  },
+  "faced": {
+   "state": 0,
+   "passive": 2
+  },
+  "feared": {
+   "state": 0,
+   "passive": 2
+  },
+  "feathered": {
+   "state": 1,
+   "passive": 0
+  },
+  "featured": {
+   "state": 0,
+   "passive": 1
+  },
+  "fed": {
+   "state": 0,
+   "passive": 1
+  },
+  "fertilized": {
+   "state": 1,
+   "passive": 0
+  },
+  "filed": {
+   "state": 0,
+   "passive": 3
+  },
+  "filled": {
+   "state": 0,
+   "passive": 3
+  },
+  "filmed": {
+   "state": 0,
+   "passive": 2
+  },
+  "filtered": {
+   "state": 0,
+   "passive": 2
+  },
+  "financed": {
+   "state": 0,
+   "passive": 2
+  },
+  "fined": {
+   "state": 0,
+   "passive": 1
+  },
+  "finished": {
+   "state": 6,
+   "passive": 3
+  },
+  "fired": {
+   "state": 0,
+   "passive": 1
+  },
+  "fixed": {
+   "state": 1,
+   "passive": 6
+  },
+  "flattered": {
+   "state": 1,
+   "passive": 0
+  },
+  "flooded": {
+   "state": 0,
+   "passive": 3
+  },
+  "flown": {
+   "state": 0,
+   "passive": 1
+  },
+  "focused": {
+   "state": 0,
+   "passive": 2
+  },
+  "followed": {
+   "state": 0,
+   "passive": 4
+  },
+  "forbidden": {
+   "state": 1,
+   "passive": 0
+  },
+  "forced": {
+   "state": 0,
+   "passive": 4
+  },
+  "formed": {
+   "state": 0,
+   "passive": 4
+  },
+  "forwarded": {
+   "state": 0,
+   "passive": 6
+  },
+  "fought": {
+   "state": 0,
+   "passive": 1
+  },
+  "found": {
+   "state": 0,
+   "passive": 11
+  },
+  "founded": {
+   "state": 0,
+   "passive": 3
+  },
+  "freaked": {
+   "state": 0,
+   "passive": 1
+  },
+  "frequented": {
+   "state": 0,
+   "passive": 1
+  },
+  "frowned": {
+   "state": 0,
+   "passive": 1
+  },
+  "frustrated": {
+   "state": 1,
+   "passive": 0
+  },
+  "fulfilled": {
+   "state": 0,
+   "passive": 1
+  },
+  "funded": {
+   "state": 0,
+   "passive": 8
+  },
+  "funneled": {
+   "state": 0,
+   "passive": 1
+  },
+  "gained": {
+   "state": 0,
+   "passive": 1
+  },
+  "gathered": {
+   "state": 0,
+   "passive": 1
+  },
+  "geared": {
+   "state": 0,
+   "passive": 2
+  },
+  "gifted": {
+   "state": 0,
+   "passive": 1
+  },
+  "given": {
+   "state": 0,
+   "passive": 15
+  },
+  "gleaned": {
+   "state": 0,
+   "passive": 1
+  },
+  "golden": {
+   "state": 2,
+   "passive": 0
+  },
+  "gone": {
+   "state": 3,
+   "passive": 0
+  },
+  "googled": {
+   "state": 0,
+   "passive": 1
+  },
+  "granted": {
+   "state": 0,
+   "passive": 2
+  },
+  "greeted": {
+   "state": 0,
+   "passive": 6
+  },
+  "gripped": {
+   "state": 0,
+   "passive": 1
+  },
+  "guaranteed": {
+   "state": 0,
+   "passive": 4
+  },
+  "guessed": {
+   "state": 0,
+   "passive": 1
+  },
+  "handcuffed": {
+   "state": 0,
+   "passive": 1
+  },
+  "handed": {
+   "state": 0,
+   "passive": 1
+  },
+  "handled": {
+   "state": 0,
+   "passive": 4
+  },
+  "hassled": {
+   "state": 0,
+   "passive": 1
+  },
+  "heard": {
+   "state": 0,
+   "passive": 3
+  },
+  "heartbroken": {
+   "state": 1,
+   "passive": 0
+  },
+  "heated": {
+   "state": 0,
+   "passive": 1
+  },
+  "held": {
+   "state": 0,
+   "passive": 8
+  },
+  "hidden": {
+   "state": 0,
+   "passive": 1
+  },
+  "highlighted": {
+   "state": 0,
+   "passive": 2
+  },
+  "hit": {
+   "state": 0,
+   "passive": 2
+  },
+  "hooked": {
+   "state": 0,
+   "passive": 1
+  },
+  "hospitalized": {
+   "state": 0,
+   "passive": 1
+  },
+  "hosted": {
+   "state": 0,
+   "passive": 1
+  },
+  "housed": {
+   "state": 0,
+   "passive": 1
+  },
+  "hung": {
+   "state": 0,
+   "passive": 1
+  },
+  "hurled": {
+   "state": 0,
+   "passive": 1
+  },
+  "hurt": {
+   "state": 0,
+   "passive": 2
+  },
+  "identified": {
+   "state": 0,
+   "passive": 2
+  },
+  "ignored": {
+   "state": 0,
+   "passive": 5
+  },
+  "illustrated": {
+   "state": 0,
+   "passive": 1
+  },
+  "implemented": {
+   "state": 0,
+   "passive": 3
+  },
+  "implicated": {
+   "state": 0,
+   "passive": 1
+  },
+  "implied": {
+   "state": 0,
+   "passive": 1
+  },
+  "imposed": {
+   "state": 0,
+   "passive": 1
+  },
+  "impressed": {
+   "state": 8,
+   "passive": 2
+  },
+  "imprisoned": {
+   "state": 0,
+   "passive": 2
+  },
+  "improved": {
+   "state": 0,
+   "passive": 1
+  },
+  "incarcerated": {
+   "state": 1,
+   "passive": 0
+  },
+  "inclined": {
+   "state": 2,
+   "passive": 0
+  },
+  "included": {
+   "state": 0,
+   "passive": 9
+  },
+  "incorporated": {
+   "state": 0,
+   "passive": 1
+  },
+  "incurred": {
+   "state": 0,
+   "passive": 1
+  },
+  "indicated": {
+   "state": 0,
+   "passive": 1
+  },
+  "inexperienced": {
+   "state": 1,
+   "passive": 0
+  },
+  "infected": {
+   "state": 0,
+   "passive": 1
+  },
+  "infested": {
+   "state": 0,
+   "passive": 1
+  },
+  "influenced": {
+   "state": 0,
+   "passive": 2
+  },
+  "informed": {
+   "state": 0,
+   "passive": 5
+  },
+  "initiated": {
+   "state": 0,
+   "passive": 1
+  },
+  "injured": {
+   "state": 1,
+   "passive": 1
+  },
+  "inspired": {
+   "state": 0,
+   "passive": 2
+  },
+  "installed": {
+   "state": 0,
+   "passive": 3
+  },
+  "instigated": {
+   "state": 0,
+   "passive": 1
+  },
+  "instructed": {
+   "state": 0,
+   "passive": 2
+  },
+  "intended": {
+   "state": 0,
+   "passive": 6
+  },
+  "intercepted": {
+   "state": 0,
+   "passive": 1
+  },
+  "interested": {
+   "state": 35,
+   "passive": 0
+  },
+  "interpreted": {
+   "state": 0,
+   "passive": 2
+  },
+  "interrupted": {
+   "state": 0,
+   "passive": 1
+  },
+  "interviewed": {
+   "state": 0,
+   "passive": 1
+  },
+  "intrigued": {
+   "state": 0,
+   "passive": 1
+  },
+  "introduced": {
+   "state": 0,
+   "passive": 2
+  },
+  "invented": {
+   "state": 0,
+   "passive": 2
+  },
+  "invited": {
+   "state": 0,
+   "passive": 3
+  },
+  "invoiced": {
+   "state": 0,
+   "passive": 1
+  },
+  "involved": {
+   "state": 12,
+   "passive": 2
+  },
+  "isolated": {
+   "state": 1,
+   "passive": 1
+  },
+  "issued": {
+   "state": 0,
+   "passive": 6
+  },
+  "joined": {
+   "state": 0,
+   "passive": 1
+  },
+  "justified": {
+   "state": 1,
+   "passive": 0
+  },
+  "kept": {
+   "state": 0,
+   "passive": 10
+  },
+  "kicked": {
+   "state": 0,
+   "passive": 1
+  },
+  "killed": {
+   "state": 0,
+   "passive": 11
+  },
+  "known": {
+   "state": 1,
+   "passive": 10
+  },
+  "labeled": {
+   "state": 0,
+   "passive": 1
+  },
+  "laden": {
+   "state": 1,
+   "passive": 0
+  },
+  "launched": {
+   "state": 0,
+   "passive": 1
+  },
+  "learnt": {
+   "state": 0,
+   "passive": 1
+  },
+  "led": {
+   "state": 0,
+   "passive": 1
+  },
+  "left": {
+   "state": 0,
+   "passive": 7
+  },
+  "let": {
+   "state": 0,
+   "passive": 1
+  },
+  "lifted": {
+   "state": 0,
+   "passive": 1
+  },
+  "limited": {
+   "state": 1,
+   "passive": 3
+  },
+  "lined": {
+   "state": 0,
+   "passive": 1
+  },
+  "linked": {
+   "state": 0,
+   "passive": 3
+  },
+  "listed": {
+   "state": 0,
+   "passive": 3
+  },
+  "located": {
+   "state": 0,
+   "passive": 17
+  },
+  "lofted": {
+   "state": 0,
+   "passive": 1
+  },
+  "lopsided": {
+   "state": 1,
+   "passive": 0
+  },
+  "lost": {
+   "state": 0,
+   "passive": 5
+  },
+  "made": {
+   "state": 0,
+   "passive": 43
+  },
+  "maintained": {
+   "state": 0,
+   "passive": 1
+  },
+  "mandated": {
+   "state": 0,
+   "passive": 1
+  },
+  "marginalized": {
+   "state": 0,
+   "passive": 2
+  },
+  "marked": {
+   "state": 0,
+   "passive": 1
+  },
+  "married": {
+   "state": 3,
+   "passive": 3
+  },
+  "mauled": {
+   "state": 0,
+   "passive": 1
+  },
+  "maximized": {
+   "state": 0,
+   "passive": 1
+  },
+  "measured": {
+   "state": 0,
+   "passive": 1
+  },
+  "mentioned": {
+   "state": 0,
+   "passive": 4
+  },
+  "met": {
+   "state": 0,
+   "passive": 2
+  },
+  "minded": {
+   "state": 2,
+   "passive": 0
+  },
+  "missed": {
+   "state": 0,
+   "passive": 2
+  },
+  "misstated": {
+   "state": 0,
+   "passive": 1
+  },
+  "mitigated": {
+   "state": 0,
+   "passive": 1
+  },
+  "mixed": {
+   "state": 1,
+   "passive": 2
+  },
+  "modified": {
+   "state": 0,
+   "passive": 1
+  },
+  "mollified": {
+   "state": 0,
+   "passive": 1
+  },
+  "monitored": {
+   "state": 0,
+   "passive": 2
+  },
+  "moved": {
+   "state": 0,
+   "passive": 2
+  },
+  "mystified": {
+   "state": 1,
+   "passive": 0
+  },
+  "nabbed": {
+   "state": 0,
+   "passive": 1
+  },
+  "nagged": {
+   "state": 0,
+   "passive": 1
+  },
+  "named": {
+   "state": 0,
+   "passive": 5
+  },
+  "narrowed": {
+   "state": 0,
+   "passive": 1
+  },
+  "needed": {
+   "state": 0,
+   "passive": 4
+  },
+  "negotiated": {
+   "state": 0,
+   "passive": 3
+  },
+  "nestled": {
+   "state": 0,
+   "passive": 1
+  },
+  "nicknamed": {
+   "state": 0,
+   "passive": 1
+  },
+  "noted": {
+   "state": 0,
+   "passive": 1
+  },
+  "noticed": {
+   "state": 0,
+   "passive": 1
+  },
+  "notified": {
+   "state": 0,
+   "passive": 4
+  },
+  "obligated": {
+   "state": 0,
+   "passive": 2
+  },
+  "obliged": {
+   "state": 0,
+   "passive": 1
+  },
+  "observed": {
+   "state": 0,
+   "passive": 1
+  },
+  "obtained": {
+   "state": 0,
+   "passive": 1
+  },
+  "offended": {
+   "state": 1,
+   "passive": 1
+  },
+  "offered": {
+   "state": 0,
+   "passive": 4
+  },
+  "omitted": {
+   "state": 0,
+   "passive": 1
+  },
+  "opened": {
+   "state": 0,
+   "passive": 2
+  },
+  "opposed": {
+   "state": 2,
+   "passive": 1
+  },
+  "ordered": {
+   "state": 0,
+   "passive": 1
+  },
+  "orginizied": {
+   "state": 1,
+   "passive": 0
+  },
+  "oriented": {
+   "state": 1,
+   "passive": 1
+  },
+  "outdated": {
+   "state": 2,
+   "passive": 0
+  },
+  "outperformed": {
+   "state": 0,
+   "passive": 1
+  },
+  "overcome": {
+   "state": 0,
+   "passive": 1
+  },
+  "overcooked": {
+   "state": 1,
+   "passive": 0
+  },
+  "overcrowded": {
+   "state": 2,
+   "passive": 0
+  },
+  "overpriced": {
+   "state": 4,
+   "passive": 0
+  },
+  "overrun": {
+   "state": 0,
+   "passive": 1
+  },
+  "overtopped": {
+   "state": 0,
+   "passive": 1
+  },
+  "owned": {
+   "state": 0,
+   "passive": 3
+  },
+  "packed": {
+   "state": 1,
+   "passive": 0
+  },
+  "paid": {
+   "state": 0,
+   "passive": 7
+  },
+  "passed": {
+   "state": 0,
+   "passive": 4
+  },
+  "perceived": {
+   "state": 0,
+   "passive": 3
+  },
+  "performed": {
+   "state": 0,
+   "passive": 2
+  },
+  "permitted": {
+   "state": 0,
+   "passive": 1
+  },
+  "perverted": {
+   "state": 1,
+   "passive": 0
+  },
+  "photographed": {
+   "state": 0,
+   "passive": 1
+  },
+  "picked": {
+   "state": 1,
+   "passive": 1
+  },
+  "placed": {
+   "state": 0,
+   "passive": 3
+  },
+  "planned": {
+   "state": 0,
+   "passive": 1
+  },
+  "played": {
+   "state": 0,
+   "passive": 1
+  },
+  "pleased": {
+   "state": 22,
+   "passive": 0
+  },
+  "populated": {
+   "state": 0,
+   "passive": 2
+  },
+  "posed": {
+   "state": 0,
+   "passive": 1
+  },
+  "positioned": {
+   "state": 0,
+   "passive": 1
+  },
+  "posted": {
+   "state": 0,
+   "passive": 7
+  },
+  "postponed": {
+   "state": 0,
+   "passive": 2
+  },
+  "prayed": {
+   "state": 0,
+   "passive": 1
+  },
+  "prearranged": {
+   "state": 0,
+   "passive": 1
+  },
+  "predetermined": {
+   "state": 0,
+   "passive": 1
+  },
+  "prepaid": {
+   "state": 0,
+   "passive": 1
+  },
+  "prepared": {
+   "state": 4,
+   "passive": 4
+  },
+  "presented": {
+   "state": 0,
+   "passive": 3
+  },
+  "priced": {
+   "state": 1,
+   "passive": 1
+  },
+  "printed": {
+   "state": 0,
+   "passive": 1
+  },
+  "prioritised": {
+   "state": 0,
+   "passive": 2
+  },
+  "privatized": {
+   "state": 0,
+   "passive": 1
+  },
+  "privileged": {
+   "state": 5,
+   "passive": 0
+  },
+  "prohibited": {
+   "state": 0,
+   "passive": 6
+  },
+  "projected": {
+   "state": 0,
+   "passive": 2
+  },
+  "promised": {
+   "state": 0,
+   "passive": 4
+  },
+  "promoted": {
+   "state": 0,
+   "passive": 2
+  },
+  "prompted": {
+   "state": 0,
+   "passive": 1
+  },
+  "proofed": {
+   "state": 1,
+   "passive": 0
+  },
+  "protected": {
+   "state": 0,
+   "passive": 3
+  },
+  "proven": {
+   "state": 0,
+   "passive": 1
+  },
+  "provided": {
+   "state": 0,
+   "passive": 5
+  },
+  "provoked": {
+   "state": 0,
+   "passive": 1
+  },
+  "published": {
+   "state": 0,
+   "passive": 1
+  },
+  "pulled": {
+   "state": 0,
+   "passive": 1
+  },
+  "purchased": {
+   "state": 0,
+   "passive": 2
+  },
+  "purported": {
+   "state": 0,
+   "passive": 1
+  },
+  "pushed": {
+   "state": 0,
+   "passive": 3
+  },
+  "put": {
+   "state": 0,
+   "passive": 9
+  },
+  "qualified": {
+   "state": 2,
+   "passive": 0
+  },
+  "quoted": {
+   "state": 0,
+   "passive": 8
+  },
+  "raised": {
+   "state": 0,
+   "passive": 5
+  },
+  "ran": {
+   "state": 0,
+   "passive": 1
+  },
+  "rated": {
+   "state": 0,
+   "passive": 2
+  },
+  "re-routed": {
+   "state": 0,
+   "passive": 1
+  },
+  "re-trained": {
+   "state": 0,
+   "passive": 1
+  },
+  "reached": {
+   "state": 0,
+   "passive": 4
+  },
+  "read": {
+   "state": 0,
+   "passive": 1
+  },
+  "reasoned": {
+   "state": 1,
+   "passive": 1
+  },
+  "recalled": {
+   "state": 0,
+   "passive": 1
+  },
+  "received": {
+   "state": 0,
+   "passive": 5
+  },
+  "recommended": {
+   "state": 0,
+   "passive": 4
+  },
+  "reconciled": {
+   "state": 0,
+   "passive": 2
+  },
+  "recorded": {
+   "state": 0,
+   "passive": 5
+  },
+  "rectified": {
+   "state": 0,
+   "passive": 1
+  },
+  "reduced": {
+   "state": 0,
+   "passive": 3
+  },
+  "referred": {
+   "state": 0,
+   "passive": 5
+  },
+  "regarded": {
+   "state": 0,
+   "passive": 1
+  },
+  "registered": {
+   "state": 0,
+   "passive": 4
+  },
+  "regretted": {
+   "state": 0,
+   "passive": 1
+  },
+  "regulated": {
+   "state": 0,
+   "passive": 1
+  },
+  "reimbursed": {
+   "state": 0,
+   "passive": 2
+  },
+  "reintroduced": {
+   "state": 0,
+   "passive": 2
+  },
+  "related": {
+   "state": 7,
+   "passive": 0
+  },
+  "relaxed": {
+   "state": 2,
+   "passive": 0
+  },
+  "released": {
+   "state": 0,
+   "passive": 8
+  },
+  "relieved": {
+   "state": 1,
+   "passive": 0
+  },
+  "reminded": {
+   "state": 0,
+   "passive": 1
+  },
+  "removed": {
+   "state": 0,
+   "passive": 7
+  },
+  "renovated": {
+   "state": 0,
+   "passive": 1
+  },
+  "renowned": {
+   "state": 1,
+   "passive": 0
+  },
+  "repaired": {
+   "state": 0,
+   "passive": 2
+  },
+  "replaced": {
+   "state": 0,
+   "passive": 3
+  },
+  "reported": {
+   "state": 0,
+   "passive": 5
+  },
+  "represented": {
+   "state": 0,
+   "passive": 1
+  },
+  "reprioritised": {
+   "state": 0,
+   "passive": 1
+  },
+  "reproduced": {
+   "state": 0,
+   "passive": 1
+  },
+  "required": {
+   "state": 0,
+   "passive": 6
+  },
+  "rescheduled": {
+   "state": 0,
+   "passive": 1
+  },
+  "reserved": {
+   "state": 0,
+   "passive": 2
+  },
+  "resisted": {
+   "state": 0,
+   "passive": 1
+  },
+  "resolved": {
+   "state": 0,
+   "passive": 2
+  },
+  "restored": {
+   "state": 0,
+   "passive": 1
+  },
+  "restrained": {
+   "state": 0,
+   "passive": 1
+  },
+  "restricted": {
+   "state": 0,
+   "passive": 1
+  },
+  "retarded": {
+   "state": 2,
+   "passive": 0
+  },
+  "retracted": {
+   "state": 0,
+   "passive": 1
+  },
+  "returned": {
+   "state": 0,
+   "passive": 5
+  },
+  "revealed": {
+   "state": 0,
+   "passive": 2
+  },
+  "revered": {
+   "state": 0,
+   "passive": 1
+  },
+  "reversed": {
+   "state": 0,
+   "passive": 1
+  },
+  "reviewed": {
+   "state": 0,
+   "passive": 1
+  },
+  "revolted": {
+   "state": 0,
+   "passive": 1
+  },
+  "rewarded": {
+   "state": 0,
+   "passive": 1
+  },
+  "reworded": {
+   "state": 0,
+   "passive": 1
+  },
+  "ridden": {
+   "state": 0,
+   "passive": 1
+  },
+  "ridiculed": {
+   "state": 0,
+   "passive": 1
+  },
+  "ripped": {
+   "state": 0,
+   "passive": 2
+  },
+  "robbed": {
+   "state": 0,
+   "passive": 1
+  },
+  "roiled": {
+   "state": 0,
+   "passive": 1
+  },
+  "rumored": {
+   "state": 0,
+   "passive": 1
+  },
+  "run": {
+   "state": 1,
+   "passive": 3
+  },
+  "saddened": {
+   "state": 0,
+   "passive": 1
+  },
+  "said": {
+   "state": 0,
+   "passive": 12
+  },
+  "sanctioned": {
+   "state": 0,
+   "passive": 1
+  },
+  "satisfied": {
+   "state": 5,
+   "passive": 0
+  },
+  "saved": {
+   "state": 0,
+   "passive": 1
+  },
+  "scared": {
+   "state": 2,
+   "passive": 0
+  },
+  "scattered": {
+   "state": 0,
+   "passive": 1
+  },
+  "scheduled": {
+   "state": 0,
+   "passive": 7
+  },
+  "scraped": {
+   "state": 0,
+   "passive": 1
+  },
+  "scratched": {
+   "state": 0,
+   "passive": 1
+  },
+  "screened": {
+   "state": 0,
+   "passive": 1
+  },
+  "seated": {
+   "state": 0,
+   "passive": 2
+  },
+  "seen": {
+   "state": 0,
+   "passive": 11
+  },
+  "selected": {
+   "state": 0,
+   "passive": 1
+  },
+  "sent": {
+   "state": 0,
+   "passive": 19
+  },
+  "served": {
+   "state": 0,
+   "passive": 5
+  },
+  "set": {
+   "state": 7,
+   "passive": 8
+  },
+  "settled": {
+   "state": 1,
+   "passive": 3
+  },
+  "shared": {
+   "state": 0,
+   "passive": 1
+  },
+  "sheltered": {
+   "state": 0,
+   "passive": 1
+  },
+  "shipped": {
+   "state": 0,
+   "passive": 3
+  },
+  "shocked": {
+   "state": 6,
+   "passive": 0
+  },
+  "shot": {
+   "state": 0,
+   "passive": 2
+  },
+  "shown": {
+   "state": 0,
+   "passive": 3
+  },
+  "shrunk": {
+   "state": 0,
+   "passive": 1
+  },
+  "shunted": {
+   "state": 0,
+   "passive": 1
+  },
+  "shut": {
+   "state": 0,
+   "passive": 3
+  },
+  "sighted": {
+   "state": 0,
+   "passive": 1
+  },
+  "signed": {
+   "state": 0,
+   "passive": 7
+  },
+  "siphoned": {
+   "state": 0,
+   "passive": 1
+  },
+  "situated": {
+   "state": 0,
+   "passive": 1
+  },
+  "sized": {
+   "state": 0,
+   "passive": 1
+  },
+  "slanted": {
+   "state": 1,
+   "passive": 0
+  },
+  "sliced": {
+   "state": 0,
+   "passive": 1
+  },
+  "smashed": {
+   "state": 1,
+   "passive": 0
+  },
+  "smuggled": {
+   "state": 0,
+   "passive": 1
+  },
+  "soaked": {
+   "state": 0,
+   "passive": 1
+  },
+  "sold": {
+   "state": 0,
+   "passive": 3
+  },
+  "solved": {
+   "state": 0,
+   "passive": 2
+  },
+  "sorted": {
+   "state": 0,
+   "passive": 2
+  },
+  "sought": {
+   "state": 0,
+   "passive": 2
+  },
+  "spayed": {
+   "state": 0,
+   "passive": 1
+  },
+  "spent": {
+   "state": 0,
+   "passive": 1
+  },
+  "split": {
+   "state": 0,
+   "passive": 1
+  },
+  "spoiled": {
+   "state": 1,
+   "passive": 0
+  },
+  "spoilt": {
+   "state": 0,
+   "passive": 1
+  },
+  "spoken": {
+   "state": 0,
+   "passive": 3
+  },
+  "sponsored": {
+   "state": 0,
+   "passive": 1
+  },
+  "spotted": {
+   "state": 0,
+   "passive": 3
+  },
+  "sprayed": {
+   "state": 0,
+   "passive": 1
+  },
+  "spread": {
+   "state": 0,
+   "passive": 1
+  },
+  "squirelled": {
+   "state": 0,
+   "passive": 1
+  },
+  "stabbed": {
+   "state": 0,
+   "passive": 1
+  },
+  "stalemated": {
+   "state": 0,
+   "passive": 1
+  },
+  "stamped": {
+   "state": 0,
+   "passive": 1
+  },
+  "started": {
+   "state": 0,
+   "passive": 2
+  },
+  "stifled": {
+   "state": 0,
+   "passive": 1
+  },
+  "stolen": {
+   "state": 0,
+   "passive": 3
+  },
+  "stopped": {
+   "state": 0,
+   "passive": 6
+  },
+  "stored": {
+   "state": 0,
+   "passive": 1
+  },
+  "strangled": {
+   "state": 0,
+   "passive": 1
+  },
+  "streamed": {
+   "state": 0,
+   "passive": 1
+  },
+  "stressed": {
+   "state": 0,
+   "passive": 3
+  },
+  "stretched": {
+   "state": 0,
+   "passive": 1
+  },
+  "stuck": {
+   "state": 3,
+   "passive": 0
+  },
+  "studied": {
+   "state": 0,
+   "passive": 1
+  },
+  "submerged": {
+   "state": 0,
+   "passive": 1
+  },
+  "submitted": {
+   "state": 0,
+   "passive": 1
+  },
+  "suggested": {
+   "state": 0,
+   "passive": 1
+  },
+  "sung": {
+   "state": 0,
+   "passive": 1
+  },
+  "supplied": {
+   "state": 0,
+   "passive": 1
+  },
+  "supported": {
+   "state": 0,
+   "passive": 1
+  },
+  "suppose": {
+   "state": 0,
+   "passive": 2
+  },
+  "supposed": {
+   "state": 0,
+   "passive": 21
+  },
+  "suppressed": {
+   "state": 0,
+   "passive": 2
+  },
+  "surprised": {
+   "state": 8,
+   "passive": 5
+  },
+  "surrounded": {
+   "state": 0,
+   "passive": 6
+  },
+  "suspected": {
+   "state": 0,
+   "passive": 2
+  },
+  "switched": {
+   "state": 0,
+   "passive": 3
+  },
+  "taken": {
+   "state": 0,
+   "passive": 13
+  },
+  "talented": {
+   "state": 2,
+   "passive": 0
+  },
+  "talked": {
+   "state": 0,
+   "passive": 1
+  },
+  "targeted": {
+   "state": 0,
+   "passive": 2
+  },
+  "taught": {
+   "state": 0,
+   "passive": 3
+  },
+  "terminated": {
+   "state": 0,
+   "passive": 1
+  },
+  "terrified": {
+   "state": 2,
+   "passive": 0
+  },
+  "tested": {
+   "state": 0,
+   "passive": 1
+  },
+  "thought": {
+   "state": 0,
+   "passive": 3
+  },
+  "thrashed": {
+   "state": 0,
+   "passive": 1
+  },
+  "threatened": {
+   "state": 0,
+   "passive": 1
+  },
+  "thrilled": {
+   "state": 1,
+   "passive": 0
+  },
+  "thrown": {
+   "state": 0,
+   "passive": 1
+  },
+  "thwarted": {
+   "state": 0,
+   "passive": 2
+  },
+  "tied": {
+   "state": 0,
+   "passive": 2
+  },
+  "timed": {
+   "state": 0,
+   "passive": 1
+  },
+  "tired": {
+   "state": 3,
+   "passive": 0
+  },
+  "told": {
+   "state": 0,
+   "passive": 29
+  },
+  "toned": {
+   "state": 0,
+   "passive": 1
+  },
+  "tormented": {
+   "state": 0,
+   "passive": 1
+  },
+  "tossed": {
+   "state": 0,
+   "passive": 1
+  },
+  "towed": {
+   "state": 0,
+   "passive": 1
+  },
+  "traced": {
+   "state": 0,
+   "passive": 2
+  },
+  "tracked": {
+   "state": 0,
+   "passive": 1
+  },
+  "trademarked": {
+   "state": 0,
+   "passive": 1
+  },
+  "trained": {
+   "state": 1,
+   "passive": 7
+  },
+  "transferred": {
+   "state": 0,
+   "passive": 1
+  },
+  "transported": {
+   "state": 0,
+   "passive": 2
+  },
+  "trapped": {
+   "state": 1,
+   "passive": 2
+  },
+  "treated": {
+   "state": 0,
+   "passive": 14
+  },
+  "triggered": {
+   "state": 0,
+   "passive": 1
+  },
+  "tuned": {
+   "state": 0,
+   "passive": 1
+  },
+  "turned": {
+   "state": 0,
+   "passive": 2
+  },
+  "unconnected": {
+   "state": 1,
+   "passive": 0
+  },
+  "undecided": {
+   "state": 2,
+   "passive": 0
+  },
+  "understood": {
+   "state": 0,
+   "passive": 3
+  },
+  "undervalued": {
+   "state": 0,
+   "passive": 1
+  },
+  "unemployed": {
+   "state": 2,
+   "passive": 0
+  },
+  "unequipped": {
+   "state": 1,
+   "passive": 0
+  },
+  "uneven": {
+   "state": 1,
+   "passive": 0
+  },
+  "united": {
+   "state": 1,
+   "passive": 0
+  },
+  "unmanned": {
+   "state": 1,
+   "passive": 0
+  },
+  "unorganized": {
+   "state": 1,
+   "passive": 0
+  },
+  "untalented": {
+   "state": 1,
+   "passive": 0
+  },
+  "updated": {
+   "state": 0,
+   "passive": 1
+  },
+  "uploaded": {
+   "state": 0,
+   "passive": 1
+  },
+  "used": {
+   "state": 0,
+   "passive": 28
+  },
+  "ventilated": {
+   "state": 0,
+   "passive": 1
+  },
+  "verified": {
+   "state": 0,
+   "passive": 2
+  },
+  "visited": {
+   "state": 0,
+   "passive": 1
+  },
+  "waked": {
+   "state": 0,
+   "passive": 1
+  },
+  "warned": {
+   "state": 0,
+   "passive": 4
+  },
+  "washed": {
+   "state": 0,
+   "passive": 1
+  },
+  "wasted": {
+   "state": 0,
+   "passive": 1
+  },
+  "welcomed": {
+   "state": 0,
+   "passive": 3
+  },
+  "withdrawn": {
+   "state": 0,
+   "passive": 1
+  },
+  "woken": {
+   "state": 0,
+   "passive": 1
+  },
+  "worked": {
+   "state": 0,
+   "passive": 2
+  },
+  "worn": {
+   "state": 1,
+   "passive": 0
+  },
+  "worried": {
+   "state": 9,
+   "passive": 0
+  },
+  "written": {
+   "state": 0,
+   "passive": 4
+  },
+  "wrung": {
+   "state": 0,
+   "passive": 1
+  },
+  "yelped": {
+   "state": 0,
+   "passive": 1
+  }
+ }
+}

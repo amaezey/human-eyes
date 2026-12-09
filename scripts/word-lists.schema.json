@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Word lists",
+  "type": "object",
+  "required": ["schema_version", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1" },
+    "entries": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/entry" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "^(?!\\ufeff)(?!.*%\\([^)]+\\)s)\\S(?:[\\s\\S]*[^\\s\\ufeff])?(?![\\s\\S])" },
+    "wordText": { "type": "string", "pattern": "^(?!.*%\\([^)]+\\)s)[^\\s\\ufeff]+(?![\\s\\S])" },
+    "wordArray": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/wordText" } },
+    "stringArray": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/text" } },
+    "stringMap": { "type": "object", "propertyNames": { "$ref": "#/$defs/text" }, "additionalProperties": { "$ref": "#/$defs/text" } },
+    "mapPairs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 2, "maxItems": 2 }
+    },
+    "rows": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "minProperties": 1,
+        "propertyNames": { "$ref": "#/$defs/text" },
+        "additionalProperties": {
+          "oneOf": [
+            { "$ref": "#/$defs/text" },
+            { "type": ["boolean", "number", "null"] }
+          ]
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": ["id", "name", "definition", "kind", "source", "items", "example"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/text", "description": "Unique within the file." },
+        "name": { "$ref": "#/$defs/text", "pattern": "^[^|\\r\\n\\u2028\\u2029]+$" },
+        "definition": { "$ref": "#/$defs/text", "minLength": 10 },
+        "closed_grammar": { "type": "boolean" },
+        "kind": { "enum": ["words", "phrases", "map", "rows", "pattern_alternatives"] },
+        "source": { "const": "hand" },
+        "items": { "type": ["array", "object"] },
+        "example": { "$ref": "#/$defs/text" },
+        "based_on": {
+          "type": "object",
+          "description": "A same-kind entry in this file. Remove from its resolved items, then add. The local items are empty. Map additions are key/value pairs and map removals are keys.",
+          "required": ["id"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "$ref": "#/$defs/text" },
+            "add": { "type": "array" },
+            "remove": { "type": "array" }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["based_on"] },
+          "then": { "properties": { "items": { "maxItems": 0, "maxProperties": 0 } } },
+          "else": { "properties": { "items": { "minItems": 1, "minProperties": 1 } } }
+        },
+        {
+          "if": { "required": ["closed_grammar"], "properties": { "closed_grammar": { "const": true } } },
+          "then": { "properties": { "kind": { "const": "words" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "map" } } },
+          "then": {
+            "properties": {
+              "items": { "$ref": "#/$defs/stringMap" },
+              "based_on": { "properties": { "add": { "$ref": "#/$defs/mapPairs" }, "remove": { "$ref": "#/$defs/stringArray" } } }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "rows" } } },
+          "then": {
+            "properties": {
+              "items": { "$ref": "#/$defs/rows" },
+              "based_on": { "properties": { "add": { "$ref": "#/$defs/rows" }, "remove": { "$ref": "#/$defs/rows" } } }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "words" } } },
+          "then": {
+            "properties": {
+              "items": { "$ref": "#/$defs/wordArray" },
+              "based_on": { "properties": { "add": { "$ref": "#/$defs/wordArray" }, "remove": { "$ref": "#/$defs/wordArray" } } }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "enum": ["phrases", "pattern_alternatives"] } } },
+          "then": {
+            "properties": {
+              "items": { "$ref": "#/$defs/stringArray" },
+              "based_on": { "properties": { "add": { "$ref": "#/$defs/stringArray" }, "remove": { "$ref": "#/$defs/stringArray" } } }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

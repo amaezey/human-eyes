@@ -1,0 +1,23 @@
+{
+  "source": "B7's definitional stops (the 2026-09-29 definition, steps 1 and 2): a word inside a fixed phrase whose meaning is not the noun's, a noun premodifying a coordinated compound, and a word inside a capitalised name. Read by grade.py (NOMINALISATION_FIXED_PHRASES, NOMINALISATION_TITLE_FUNCTION_WORDS; the coordinators are grade.py's LIKE_ITEM_COORDINATORS). In a phrase, * stands for zero to three words. Phrases whose noun keeps its own meaning are left out on purpose: in the presence of, in the absence of, in response to, in need of. Added 2026-10-24 (Mae, Q7 follow-through, PRODUCT.md): balance of payments, by first intention, make sense of (each inflection listed), trade off, mixed blessing, unmixed blessing.",
+  "phrases": [
+    "a matter of", "as a matter of", "as a result", "as a result of", "at the expense of",
+    "balance of payments", "by comparison", "by contrast", "by first intention", "by means of", "by way of",
+    "came into effect", "come into effect", "comes into effect", "coming into effect", "into effect",
+    "for the sake of",
+    "in a * manner", "in accordance with", "in addition", "in addition to", "in advance", "in advance of",
+    "in charge of", "in comparison to", "in comparison with", "in contrast", "in contrast to", "in contrast with",
+    "in effect", "in favor of", "in favour of", "in keeping with", "in light of", "in like manner", "in line with",
+    "in order that", "in order to", "in place of", "in practice", "in regard to", "in relation to",
+    "in respect of", "in search of", "in spite of", "in such a manner", "in terms of",
+    "in that manner", "in the * manner", "in the context of", "in the course of", "in the event of",
+    "in the event that", "in the face of", "in the interest of", "in the interests of", "in the light of",
+    "in the manner of", "in the middle of", "in the name of", "in the process of", "in the wake of",
+    "in the way of", "in this manner", "in view of", "in a position to",
+    "made sense of", "make sense of", "makes sense of", "making sense of", "mixed blessing",
+    "on behalf of", "on the basis of", "on the part of",
+    "take effect", "taken effect", "takes effect", "taking effect", "took effect", "trade off", "unmixed blessing",
+    "way of life", "with regard to", "with respect to"
+  ],
+  "title_function_words": ["a", "an", "and", "at", "by", "for", "from", "in", "of", "on", "the", "to", "with"]
+}

@@ -43,13 +43,13 @@ When preserved slide or caption boundaries are available, supply a structure man
 python3 "$SKILL_DIR/scripts/grade.py" preflight "$INPUT_PATH" --work-bundle "$WORK_PATH" --structure-manifest "$STRUCTURE_PATH"
 ```
 
-Read the complete input, `scripts/judgement.json`, and the bundle's `semantic_candidates`. Fill `semantic_answers` with exactly one answer for every current registry record. Candidates focus attention but do not limit the reading.
+Read the complete input and the bundle's `semantic_questions` and `semantic_candidates`. Fill `semantic_answers` with exactly one answer for every question in `semantic_questions`. Candidates focus attention but do not limit the reading.
 
 Each semantic answer contains only:
 
 - `id`: the registry ID.
 - `status`: `clear` or `flagged`, derived from `flagged_when`.
-- `answer`: the exact shape required by `answer_schema`.
+- `answer`: the exact shape required by the question's `verdicts`.
 - `evidence`: a list of exact input substrings. Use an empty list for a clear answer with no quoted evidence.
 
 For a list answer, every item's first field is an exact input substring. Explain the missing antecedent, criterion, information, context, or logical relationship in the item's second field. Do not add severity; the grader owns severity.
@@ -60,7 +60,7 @@ Write the completed bundle back to `WORK_PATH`, then render the Audit:
 python3 "$SKILL_DIR/scripts/grade.py" audit "$INPUT_PATH" --work-bundle "$WORK_PATH" --format markdown --depth balanced
 ```
 
-Use `--full-report` when the user asks for complete coverage tables. Use `--format json` when a later action needs structured findings. Print Markdown output without paraphrasing quoted evidence.
+Use `--full-report` when the user asks for complete coverage tables. Use `--format json` when a later action needs structured findings. The JSON report groups test results under `categories`. Each finding includes the test's quotes or metric. Print Markdown output without paraphrasing quoted evidence.
 
 If the bundle is missing, partial, stale, malformed, or contradictory, stop and repair the semantic reading. Do not render a completed-looking Audit.
 
@@ -72,13 +72,30 @@ Surface-only mode exists for deterministic development checks:
 python3 "$SKILL_DIR/scripts/grade.py" audit "$INPUT_PATH" --surface-only --format markdown --depth all
 ```
 
-The result is incomplete. Do not offer or run Suggestions, Rewrite, or Write from it.
+This scan covers surface checks only; Suggestions, Rewrite and Write need a full audit.
 
-If Python or the grader is unavailable, report the limitation and stop. A manual scan cannot satisfy complete Audit coverage.
+Add `--skip-quotations` to either command when the writer wants quoted text left unchecked. Every check reads inside quotation marks otherwise; no check decides that for itself.
+
+If the grader cannot run, stop. A manual scan cannot satisfy complete Audit coverage.
+
+## Over-framed naming scope
+
+Over-framed naming uses **Naming units only**. It finds eligible names and labels in plain text using
+surrounding document context; Markdown, bold, and toolbar formatting are not required.
+The grader calls `scripts/over_framed_naming/hybrid.py`, the Python twin of the app's finder.
+Respect a writer's request to omit this check from their requested findings.
+
+**All writing is unavailable for Over-framed naming.** Do not run the internal `all` extraction scope
+through P0-A. Audit depth `all` controls reporting and does not broaden Over-framed naming's scope.
+Do not change the model, threshold, or extraction rules during an audit.
 
 ## Produce Suggestions
 
-Run a complete source Audit first. Read `references/alternatives.md` for lexical findings and `references/process.md` for structural findings.
+Run a complete source Audit first with `--format json`. Each finding's `tests` lists the tests by `id` in `scripts/patterns.json` and gives the phrases each test quoted.
+
+For each flagged word or phrase, read `word_swaps` and `how_to_fix` on the test that quoted it. An entry such as `@same[no-ai-vocabulary-clustering/paragraph]` points to the list on that test. A null `word_swaps` means you should use `how_to_fix` alone. Read `references/process.md` for structural findings.
+
+The right replacement is the plain word for what the writer meant. Where a flagged word can mean several specific things, pick the one the sentence means; a milder synonym of the flagged word fixes nothing. Where cutting the word reads best, cut it. Some flagged words have no fitting replacement. When a paragraph has three or more vocabulary findings, or a text has two distinct word families, rewrite those passages around their concrete claims with concrete verbs, instead of swapping single words.
 
 For each proposed replacement:
 
@@ -96,7 +113,7 @@ Keep quotations, facts, stance, and factual qualifications unchanged. A suggesti
 
 ## Produce a Rewrite
 
-Run a complete source Audit, then read `references/process.md` and `references/voice.md`.
+Run a complete source Audit, then read `references/process.md` and `references/voice.md`. For a lexical finding, use the test's `word_swaps` and `how_to_fix` as Suggestions does.
 
 Use Balanced depth unless the user requests All. Balanced repairs hard failures and strong warnings and reviews contextual findings against meaning. All attempts to repair every finding while preserving the source.
 
