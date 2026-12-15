@@ -7671,47 +7671,6 @@
       "example": "The band was not only featured in major outlets but also interviewed on air."
     },
     {
-      "id": "recipe_method_headings",
-      "name": "Recipe method headings",
-      "definition": "Headings used for a recipe’s preparation steps.",
-      "kind": "words",
-      "source": "hand",
-      "items": [
-        "method",
-        "directions",
-        "instructions"
-      ],
-      "example": "The recipe has a section headed “Directions”."
-    },
-    {
-      "id": "academic_context_cues",
-      "name": "Academic terms",
-      "definition": "Terms that indicate an academic discussion.",
-      "kind": "pattern_alternatives",
-      "source": "hand",
-      "items": [
-        "sample size",
-        "statistical power",
-        "confidence interval",
-        "limitations?"
-      ],
-      "example": "The sample size was too small to estimate the effect."
-    },
-    {
-      "id": "formal_report_context_cues",
-      "name": "Formal report terms",
-      "definition": "Terms that indicate a formal business report.",
-      "kind": "phrases",
-      "source": "hand",
-      "items": [
-        "year over year",
-        "quarter",
-        "revenue",
-        "operating margin"
-      ],
-      "example": "The operating margin rose in the third quarter."
-    },
-    {
       "id": "audit_section_headings",
       "name": "Audit section headings",
       "definition": "Mapping from audit contract section roles to their Markdown heading text.",
@@ -15061,17 +15020,6 @@
         "unable": "unable"
       },
       "example": "As of my last update, I am unable to confirm."
-    },
-    {
-      "id": "recipe_ingredients_headings",
-      "name": "Recipe ingredients headings",
-      "definition": "Markdown heading text identifying a recipe ingredients list.",
-      "kind": "words",
-      "source": "hand",
-      "items": [
-        "ingredients"
-      ],
-      "example": "# Ingredients"
     },
     {
       "id": "ai_vocab_frame_words",

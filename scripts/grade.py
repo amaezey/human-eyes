@@ -1699,8 +1699,6 @@ def enrich_check_result(result, original_text):
     enriched["aggregate_finding"] = not enriched["passed"] and not candidates
     enriched["threshold_met"] = not enriched["passed"]
     enriched.setdefault("threshold", None)
-    enriched.setdefault("context_suppressed", False)
-    enriched.setdefault("context_reason", None)
     return enriched
 
 
@@ -2638,7 +2636,6 @@ def _staccato_report_details(text, results):
         current_opener_run = [(opener, sentence, at)] if opener is not None else []
     close_opener_run()
     # Rate branch (DR-66): the rate and its gate are the rate test's (staccato_short_rate).
-    prose_words = len(_staccato_prose(text).split())
     rate_short_words = threshold_value(
         "no-staccato-sequences", "rate_short_sentence_words"
     )
@@ -2662,7 +2659,6 @@ def _staccato_report_details(text, results):
         "no-staccato-sequences", "maximum_mean_sentence_words"
     )
     prose_found = [(s, at) for s, at in zip(prose_all, prose_places) if s.strip()]
-    prose_sentences = [s for s, _ in prose_found]
     lengths = branches["mean"]["evidence"]["staccato_prose_lengths"]
     mean_sentence_words = sum(lengths) / len(lengths) if lengths else 0.0
     mean_failed = fired["mean"]
@@ -11543,64 +11539,6 @@ PARAMETER_VALUES = {
 }
 
 
-# Genre waivers removed 2026-08-23 by owner decision: no check is suppressed
-# by inferred genre. The inference machinery below stays but licenses nothing.
-CONTEXT_GATED_CHECKS = {}
-
-
-# Patterns infer_prose_context and the functions after it read, named so the app's build can read them from here.
-_CONTEXT_INGREDIENTS_HEADING = re.compile(
-    r"^#{1,6}\s+" + _alt_group(word_lists.get_list(_word_lists, "recipe_ingredients_headings")) + r"\s*$",
-    re.M,
-)
-_CONTEXT_METHOD_HEADING = re.compile(
-    r"^#{1,6}\s+(?:" + "|".join(word_lists.get_list(_word_lists, "recipe_method_headings")) + r")\s*$",
-    re.M,
-)
-_CONTEXT_ANY_HEADING = re.compile(r"^#{1,6}\s+", re.M)
-_CONTEXT_ACADEMIC_CUE = re.compile(
-    r"\b(?:" + "|".join(word_lists.get_alternatives(_word_lists, "academic_context_cues")) + r")\b",
-    0,
-)
-_CONTEXT_FORMAL_REPORT_CUE = re.compile(
-    r"\b(?:" + "|".join(word_lists.get_list(_word_lists, "formal_report_context_cues")) + r")\b",
-    0,
-)
-_CONTEXT_DIALOGUE_CUE = re.compile(r"^[A-Z][A-Z ]+:\s", re.M)
-
-
-@lru_cache(maxsize=8)
-def infer_prose_context(text):
-    """Infer only high-confidence genre contexts used for false-positive gates."""
-    lower = text.casefold()
-    contexts = set()
-    if _CONTEXT_INGREDIENTS_HEADING.search(lower) and _CONTEXT_METHOD_HEADING.search(lower):
-        contexts.add("recipe")
-    if ("`" in text or "http" in lower or "api" in lower) and _CONTEXT_ANY_HEADING.search(text):
-        contexts.add("technical_documentation")
-    if _CONTEXT_ACADEMIC_CUE.search(lower):
-        contexts.add("academic")
-    if _CONTEXT_FORMAL_REPORT_CUE.search(lower):
-        contexts.add("formal_report")
-    if _CONTEXT_DIALOGUE_CUE.search(text):
-        contexts.add("dialogue_or_fiction")
-    return frozenset(contexts)
-
-
-def apply_context_gate(check_id, result, original_text):
-    """Suppress narrow, genre-licensed look-alikes after recognition."""
-    contexts = infer_prose_context(original_text)
-    reasons = sorted(context for context in contexts if check_id in CONTEXT_GATED_CHECKS.get(context, set()))
-    if not reasons or result["passed"]:
-        return result
-    result = dict(result)
-    result["passed"] = True
-    result["threshold_met"] = False
-    result["context_suppressed"] = True
-    result["context_reason"] = ", ".join(reasons)
-    return result
-
-
 def result_threshold(check_id):
     """The numbers a result reports: the check's own. A key starting app_ is the app's number for the
     same check and is left out."""
@@ -11673,17 +11611,7 @@ def run_programmatic_report(check_id, text):
         result["evidence_type"] = "lexical"
         result["spans"] = result["candidates"]
         result["match_count"] = result["candidate_count"]
-    # Genre inference is switched off (PD-363, 2026-11-09): the gate is not
-    # applied. infer_prose_context and apply_context_gate stay for when it
-    # is turned back on; the context_gate record keeps its shape.
-    gated = dict(result)
-    gated["context_gate"] = {
-        "applied": bool(gated.get("context_suppressed")),
-        "raw_evidence": result.get("evidence"),
-        "suppression_reason": gated.get("context_reason"),
-        "effective_threshold": gated.get("threshold"),
-    }
-    return gated
+    return result
 
 
 def programmatic_report(text):
