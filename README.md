@@ -269,43 +269,53 @@ Re-running a complete Audit with `--full-report` adds per-category coverage tabl
 
 Rewrite workflows include the rewritten draft, a structural self-check, and the post-check report.
 
-## Performance
+## The skill on different models
 
-Each iteration runs the skill against an eval suite.
+On 16 December 2026 six models each used the skill on the same 8 cases, including full Audits, Suggestions, Rewrites and a new draft.
 
-**iteration-14** (2026-07-12)
+| Model | Expectations met | Rewrites that kept the meaning |
+|---|---|---|
+| Claude Opus 5.5 | 15 of 15 | 2 of 2 |
+| Claude Haiku 5.5 | 13 of 15 | 0 of 2, with graders split on one |
+| GPT-6.3 Astra | 13 of 15 | 0 of 2, with graders split on one |
+| Gemini 4 Hydrogen | 13 of 15 | 0 of 2 |
+| Gemini 4 Carbon | 10 of 15 | 0 of 1 |
+| GPT-6 Luna | 8 of 15 | 0 of 2 |
 
-- Mean pass rate: 75.0% across 8 evals
-- Regressions vs prev iteration: 1
+- **Expectations** are written statements of what the skill must do, such as using no more than three revision passes. Claude Opus 5.5 graded them for every model, itself included.
+- **Rewrites** kept the meaning when no fact, figure, quotation, hedge or position was lost or added. Cutting a "not X, it's Y" contrast doesn't count as a loss. The graders came from two or three of the providers and didn't see the model names.
+- **Gemini 4 Carbon** was stopped at the 30-minute limit on three cases. They count as expectations not met.
+- Each case ran once, so a small gap between two models can be chance.
 
-The eval suite measures whether the skill behaves as specified: audit coverage, rewrite bindings, and convergence. How far the tool separates human writing from AI writing is measured in the section below.
+## Human and AI writing compared
 
-## What testing showed
+On 16 December 2026 the automatic checks ran on 63 documents written by people and 49 written by AI.
 
-human-eyes ran across 63 human-written documents and 49 AI-written documents.
+- An AI document drew 14.9 flags on average and a human one 10.8, which is 38% more.
+- An AI document drew 6.8 strong warnings on average and a human one 4.4, which is 54% more.
 
-- AI documents drew 41% more flags overall than human documents.
-- On the serious flags, AI drew 62% more.
+These ten of the 67 checks have the widest gap between the two groups. The percentages are the share of documents each check flagged.
 
-Ten of the 66 signals separated the two groups most sharply. Ranked by the gap between them, not by how often they fire.
-
-| Signal | Human | AI | Gap |
+| Check | Human | AI | Gap |
 |---|---|---|---|
-| Sentence variation | 13% | 71% | 58 |
-| Vocabulary variety | 5% | 63% | 58 |
-| Average word length | 13% | 65% | 52 |
+| High vocabulary diversity | 5% | 63% | 58 |
+| Sentence rhythm variance | 17% | 73% | 56 |
+| Nominalisation rate | 8% | 59% | 51 |
 | Paragraph length uniformity | 16% | 63% | 47 |
-| Lists of three | 22% | 65% | 43 |
-| Verbs turned into nouns | 27% | 65% | 38 |
-| Abstract over concrete words | 29% | 65% | 36 |
-| Latin-root verbs | 14% | 49% | 35 |
-| "It" as a subject | 17% | 47% | 30 |
-| Participial clauses | 37% | 65% | 28 |
+| Word length average | 21% | 67% | 46 |
+| Triad overuse | 24% | 67% | 43 |
+| Concreteness average | 32% | 65% | 33 |
+| 'That' and 'who' clauses | 21% | 53% | 32 |
+| Latinate verb rate | 11% | 43% | 32 |
+| 'it' pronoun rate | 17% | 47% | 30 |
+
+Some checks flag human writing more often. The widest gaps that way are Curly quotation marks (79% human, 39% AI) and Mixed spelling conventions (30% human, 4% AI).
 
 ### Limits of the test set
 
 - 47 of the 63 human documents are from the 21st century. The rest are 19th and 20th century literature and eight older legacy samples.
 - 10 of the 49 AI documents are rewrites of human documents that also appear in the human set.
+- The human documents are longer, at 2,205 words on average against 1,009. A check that flags one phrase has more chances to fire in them.
 - Cut-offs come from published research on human and machine text. They were then checked against the same 112 documents the figures above measure, so the results are not from unseen writing.
 
 ## Where to be careful
@@ -314,15 +324,6 @@ Ten of the 66 signals separated the two groups most sharply. Ranked by the gap b
 - **The skill itself is an LLM.** It can introduce the patterns it is trying to catch (flattening the author's stance, stripping out pronouns, swapping specific words for generic ones). The semantic-preservation step in the rewrite flow mitigates this but cannot eliminate it.
 - **Detection is asymmetric.** The skill catches AI doing patterns badly. It can also wrongly flag humans doing the same patterns well. The audit voice tries to make this distinction visible; the user has to apply judgement.
 - **Sample sizes are small.** The genre-matched corpus behind several calibrations is 5 documents per group. Treat the findings as directional.
-
-## What's next
-
-Active work:
-
-- Calibrating thresholds by register (literary essay vs corporate doc vs news copy).
-- Demoting pattern checks that do not separate humans from AI in matched genres (em dashes and manufactured insight may belong in softer categories).
-- Growing the matched corpus past n=5 per group, with bootstrap confidence intervals so weak-signal patterns demote automatically.
-- Calibrating severities on the agent-judgement items against the corpus rather than curated guesses.
 
 ## File structure
 
